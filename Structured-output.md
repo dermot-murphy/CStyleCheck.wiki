@@ -42,7 +42,7 @@ annotations without a custom action parsing step:
 
 ```yaml
 # .github/workflows/namecheck.yml
-- name: Run CNameCheck
+- name: Run CStyleCheck
   run: |
     python src/cnamecheck.py \
       --output-format sarif \

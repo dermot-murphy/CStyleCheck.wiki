@@ -1,10 +1,10 @@
-# CNameCheck
+# CStyleCheck
 
-[![Tests](https://github.com/dermot-murphy/CNameCheck/actions/workflows/cnamecheck_tests.yml/badge.svg)](https://github.com/dermot-murphy/CNameCheck/actions/workflows/cnamecheck_tests.yml)
-[![Naming Convention](https://github.com/dermot-murphy/CNameCheck/actions/workflows/naming_convention.yml/badge.svg)](https://github.com/dermot-murphy/CNameCheck/actions/workflows/naming_convention.yml)
-[![Docker](https://github.com/dermot-murphy/CNameCheck/actions/workflows/docker_publish.yml/badge.svg)](https://github.com/dermot-murphy/CNameCheck/actions/workflows/docker_publish.yml)
+[![Tests](https://github.com/dermot-murphy/CStyleCheck/actions/workflows/cnamecheck_tests.yml/badge.svg)](https://github.com/dermot-murphy/CStyleCheck/actions/workflows/cnamecheck_tests.yml)
+[![Naming Convention](https://github.com/dermot-murphy/CStyleCheck/actions/workflows/naming_convention.yml/badge.svg)](https://github.com/dermot-murphy/CStyleCheck/actions/workflows/naming_convention.yml)
+[![Docker](https://github.com/dermot-murphy/CStyleCheck/actions/workflows/docker_publish.yml/badge.svg)](https://github.com/dermot-murphy/CStyleCheck/actions/workflows/docker_publish.yml)
 
-![Logo](https://github.com/dermot-murphy/CNameCheck/blob/main/Logo/cnamechecker.png)
+![Logo](https://github.com/dermot-murphy/CStyleCheck/blob/main/Logo/cnamechecker.png)
 Embedded C naming-convention linter for GitHub Actions / pre-commit hooks.
 Implements **Barr-C:2018** and MISRA-C complementary rules across **50 rule IDs**.
 

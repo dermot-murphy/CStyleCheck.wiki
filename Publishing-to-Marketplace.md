@@ -21,7 +21,7 @@
 
 3. **Create a release** on GitHub (Releases → Draft a new release):
    - Tag: `v1.0.0` (create on publish, targeting `main`)
-   - Title: `CNameCheck v1.0.0`
+   - Title: `CStyleCheck v1.0.0`
    - Tick **"Publish this Action to the GitHub Marketplace"**
    - Select a primary category — **Code Quality** is the best fit;
      optionally add **Testing** as a secondary category.
@@ -32,7 +32,7 @@
    on first publish).
 
 5. **Publish the release.**  The action is immediately available at
-   `dermot-murphy/CNameCheck@v1.0.0`.
+   `dermot-murphy/CStyleCheck@v1.0.0`.
 
 6. **Create a floating major-version tag** so callers can pin `@v1` and
    automatically receive patch/minor updates:

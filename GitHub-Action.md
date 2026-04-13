@@ -1,13 +1,13 @@
 ## GitHub Action
 
-CNameCheck is available as a GitHub Action via `action.yml` at the repository
+CStyleCheck is available as a GitHub Action via `action.yml` at the repository
 root.
 
 ### Minimal usage
 
 ```yaml
 # .github/workflows/naming_convention.yml
-- uses: dermot-murphy/CNameCheck@v1
+- uses: dermot-murphy/CStyleCheck@v1
   with:
     config: src/naming_convention.yaml
 ```
@@ -23,9 +23,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Run CNameCheck
+      - name: Run CStyleCheck
         id: namecheck
-        uses: dermot-murphy/CNameCheck@v1
+        uses: dermot-murphy/CStyleCheck@v1
         with:
           config: src/naming_convention.yaml
           include: |

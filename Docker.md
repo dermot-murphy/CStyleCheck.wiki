@@ -1,11 +1,11 @@
 ## Docker
 
 ```bash
-docker pull ghcr.io/<owner>/CNameCheck:latest
+docker pull ghcr.io/<owner>/CStyleCheck:latest
 
 docker run --rm \
   -v "$(pwd):/repo" \
-  ghcr.io/<owner>/CNameCheck:latest \
+  ghcr.io/<owner>/CStyleCheck:latest \
   --verbose \
   --config /app/naming_convention.yaml \
   /repo/source/**/*.c /repo/source/**/*.h
@@ -13,7 +13,7 @@ docker run --rm \
 
 **Windows CMD** (note forward slashes and drive letter):
 ```cmd
-docker run --rm -v "C:/MyProject:/repo" ghcr.io/<owner>/CNameCheck:latest ^
+docker run --rm -v "C:/MyProject:/repo" ghcr.io/<owner>/CStyleCheck:latest ^
   --config /app/naming_convention.yaml ^
   --include "/repo/source/**/*.c" --include "/repo/source/**/*.h"
 ```
