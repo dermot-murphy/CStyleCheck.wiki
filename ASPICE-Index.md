@@ -2,7 +2,7 @@
 
 **CNameCheck v1.0.0** | Automotive SPICE PAM v4.0 | Capability Level 2
 
-*Auto-generated from docs/aspice/ on 2026-04-13 09:52 UTC.*
+*Auto-generated from docs/aspice/ on 2026-04-13 10:17 UTC.*
 
 ---
 

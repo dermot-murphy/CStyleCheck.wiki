@@ -2,6 +2,20 @@
 
 **User Guide**
 
+- [[Repository layout|Repository-layout]]
+- [[Quick start|Quick-start]]
+- [[Running the tests|Running-the-tests]]
+- [[All options|All-options]]
+- [[Structured output|Structured-output]]
+- [[Baseline suppression|Baseline-suppression]]
+- [[New in this release|New-in-this-release]]
+- [[Rule IDs (50 total)|Rule-IDs-50-total]]
+- [[Dictionary files|Dictionary-files]]
+- [[pre-commit|Pre-commit]]
+- [[Docker|Docker]]
+- [[GitHub Action|GitHub-Action]]
+- [[Publishing to the GitHub Marketplace|Publishing-to-Marketplace]]
+- [[GitHub Actions (CI workflow)|CI-Workflows]]
 
 ---
 

@@ -1,0 +1,137 @@
+## New in this release
+
+### New rules
+
+#### `misc.copyright_header` — enforced copyright block comment
+
+Every C source file must begin with the exact copyright block comment template
+supplied on the command line via `--copyright FILE`, followed by exactly one
+blank line.  The match is character-perfect except that the year (or year range)
+on the `(C) Copyright` line may differ — any four-digit year or `YYYY-YYYY`
+range is accepted.
+
+```txt
+# src/copyright_header.txt
+/*
+ * MyProject Firmware
+ * (C) Copyright 2024 My Company Ltd.  All rights reserved.
+ *
+ * SPDX-License-Identifier: Proprietary
+ */
+```
+
+```bash
+python src/cnamecheck.py --copyright src/copyright_header.txt source/**/*.c
+```
+
+A file with a different year (`(C) Copyright 2021`) passes; a file with the
+wrong company name or a missing SPDX line fails.
+
+Configure in `naming_convention.yaml` under `misc.copyright_header`:
+
+```yaml
+misc:
+  copyright_header:
+    enabled: true      # auto-active when --copyright is supplied
+    severity: error
+```
+
+Rule ID: `misc.copyright_header` · Default severity: `error`
+
+---
+
+#### `misc.eof_comment` — mandatory EOF comment
+
+The last non-blank line of every file must be the configured EOF marker with
+the file's own base name substituted for `{filename}`, followed by exactly one
+blank line.
+
+```c
+/* EOF: uart_driver.c */
+                         ← one blank line here
+```
+
+Configure in `naming_convention.yaml` under `misc.eof_comment`:
+
+```yaml
+misc:
+  eof_comment:
+    enabled: true
+    severity: warning
+    template: "/* EOF: {filename} */"
+    filename_case: lower    # lower | upper | preserve
+```
+
+The `filename_case` option controls how the base name is rendered:
+
+| Value | Example for `Uart_Driver.C` |
+|---|---|
+| `lower` (default) | `/* EOF: uart_driver.c */` |
+| `upper` | `/* EOF: UART_DRIVER.C */` |
+| `preserve` | `/* EOF: Uart_Driver.C */` |
+
+Rule ID: `misc.eof_comment` · Default severity: `warning`
+
+---
+
+### Bug fixes
+
+- **Spell-checker possessive stripping** — `rstrip("'s")` was incorrectly
+  stripping any trailing `s` character from comment words (e.g. `"status"` →
+  `"statu"`, `"process"` → `"proce"`). Fixed with `re.sub(r"'s$", "", ...)`.
+
+- **`plain_char_is_signed: false` now works** — previously this option made
+  `char` parameters `UNKNOWN` (skipped) instead of `unsigned`, so no violation
+  was ever raised. Fixed by temporarily moving `char` into `_UNSIGNED_TYPES`
+  for the duration of the check, then restoring it via `try/finally`.
+
+- **`_SIGNED_TYPES` permanent mutation** — calling the sign checker with
+  `plain_char_is_signed: false` permanently removed `char` from the module-level
+  type set, causing different results on the second call. Fixed with `try/finally`.
+
+- **`RE_TYPEDEF_SIMPLE` multi-token base types** — `typedef unsigned int UINT_T`
+  was not caught because the regex only matched single-word base types. Fixed by
+  requiring each base-type word to have trailing whitespace, making the typedef
+  name (the last word, before `;`) unambiguous even after regex backtracking.
+
+### Previously added rules
+
+- **`function.min_length`** — enforced by `functions.min_length` in YAML.
+
+- **`function.static_prefix`** — static functions can now be required to carry
+  a configured prefix (default `prv_`). Enable via `functions.static_prefix.enabled: true`.
+
+- **`constant.min_length`** / **`macro.min_length`** — enforced by
+  `constants.min_length` / `macros.min_length` in YAML.
+
+### Output & workflow
+
+- **JSON output** (`--output-format json`) — structured violations for downstream
+  scripts and dashboards.
+
+- **SARIF output** (`--output-format sarif`) — SARIF 2.1.0 for GitHub Code
+  Scanning inline PR annotations.
+
+- **Baseline suppression** (`--write-baseline` / `--baseline-file`) — record
+  existing violations so CI only fails on newly introduced ones.
+
+- **Source cache** — each file is now read once (previously read twice: once
+  for the main checker loop and again for the cross-file sign-compatibility
+  checker). This halves disk I/O on large repos and is measurable on network
+  mounts.
+
+- **`--verbose` progress output** — prints the current file to `stderr` on a
+  single overwriting line so large scans do not appear to hang.
+
+- **Struct member abbreviations** — `structs.allowed_abbreviations` permits
+  uppercase tokens (e.g. `FIFO`, `CRC`) inside `lower_snake` member names.
+
+- **Independent test configuration** — `tests/naming_convention.yaml` is kept
+  separate from `src/naming_convention.yaml` so production tuning never breaks
+  test assertions.
+
+---
+
+---
+
+*[[Home]]* | *[[< Baseline suppression|Baseline-suppression]]* | *[[Rule IDs (50 total) >|Rule-IDs-50-total]]*
