@@ -4,11 +4,11 @@ Adopt the linter on a legacy codebase without drowning in day-one noise:
 
 ```bash
 # Step 1 — run once on the existing codebase and record all violations.
-python src/cnamecheck.py --write-baseline .namecheck-baseline.json \
+python src/cstylecheck.py --write-baseline .cstylecheck-baseline.json \
     --include "source/**"
 
 # Step 2 — commit the baseline.  CI now only fails on NEW violations.
-python src/cnamecheck.py --baseline-file .namecheck-baseline.json \
+python src/cstylecheck.py --baseline-file .cstylecheck-baseline.json \
     --include "source/**"
 ```
 

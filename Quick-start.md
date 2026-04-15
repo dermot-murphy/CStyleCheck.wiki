@@ -3,14 +3,14 @@
 ```bash
 pip install -r requirements.txt
 
-python src/cnamecheck.py --config src/naming_convention.yaml \
+python src/cstylecheck.py --config src/cstylecheck_rules.yaml \
     source/**/*.c source/**/*.h
 
-python src/cnamecheck.py --options-file src/cnamecheck.options \
+python src/cstylecheck.py --options-file src/cstylecheck.options \
     source/**/*.c source/**/*.h
 
-python src/cnamecheck.py --help
-python src/cnamecheck.py --version
+python src/cstylecheck.py --help
+python src/cstylecheck.py --version
 ```
 
 ---

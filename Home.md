@@ -1,12 +1,14 @@
 # CStyleCheck
 
-[![Tests](https://github.com/dermot-murphy/CStyleCheck/actions/workflows/cnamecheck_tests.yml/badge.svg)](https://github.com/dermot-murphy/CStyleCheck/actions/workflows/cnamecheck_tests.yml)
-[![Naming Convention](https://github.com/dermot-murphy/CStyleCheck/actions/workflows/naming_convention.yml/badge.svg)](https://github.com/dermot-murphy/CStyleCheck/actions/workflows/naming_convention.yml)
+[![Tests](https://github.com/dermot-murphy/CStyleCheck/actions/workflows/cstylecheck_tests.yml/badge.svg)](https://github.com/dermot-murphy/CStyleCheck/actions/workflows/cstylecheck_tests.yml)
+[![Naming Convention](https://github.com/dermot-murphy/CStyleCheck/actions/workflows/cstylecheck_rules.yml/badge.svg)](https://github.com/dermot-murphy/CStyleCheck/actions/workflows/cstylecheck_rules.yml)
 [![Docker](https://github.com/dermot-murphy/CStyleCheck/actions/workflows/docker_publish.yml/badge.svg)](https://github.com/dermot-murphy/CStyleCheck/actions/workflows/docker_publish.yml)
 
-![Logo](https://github.com/dermot-murphy/CStyleCheck/blob/main/Logo/cstylecheck.png)
-Embedded C naming-convention linter for GitHub Actions / pre-commit hooks.
+![Logo](https://github.com/dermot-murphy/CStyleCheck/blob/main/logo/cstylecheck.png)
+Embedded C Style Compliance Checker for GitHub Actions / pre-commit hooks.
 Implements **Barr-C:2018** and MISRA-C complementary rules across **50 rule IDs**.
+📖 **[Rules and Configuration Reference](Rules-and-Configuration.md)** — full
+documentation for all 50 rules with YAML configuration and annotated C examples.
 
 ---
 

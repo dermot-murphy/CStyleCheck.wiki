@@ -2,7 +2,7 @@
 
 | Flag | Purpose |
 |---|---|
-| `--config FILE` | YAML rule config (default: `naming_convention.yaml`) |
+| `--config FILE` | YAML rule config (default: `cstylecheck_rules.yaml`) |
 | `--options-file FILE` | Read options from file (one per line, `#` = comment) |
 | `--copyright FILE` | Copyright block comment template; enables `misc.copyright_header` |
 | `--keywords-file FILE` | Replace built-in C keyword list (`src/c_keywords.txt`) |
@@ -10,7 +10,7 @@
 | `--spell-dict FILE` | Replace built-in spell-check dictionary (`src/c_spell_dict.txt`) |
 | `--defines FILE` | Project keyword/type aliases |
 | `--aliases FILE` | Module alias map |
-| `--exclusions FILE` | Per-file rule suppression YAML |
+| `--cstylecheck_exclusions FILE` | Per-file rule suppression YAML |
 | `--banned-names FILE` | Extra banned identifier names |
 | `--spell-words FILE` | Extra spell-check exempt words |
 | `--include GLOB` | Source glob to scan (repeatable) |

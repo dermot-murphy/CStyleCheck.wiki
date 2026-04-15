@@ -6,7 +6,7 @@ Machine-readable output for dashboards, downstream scripts, and CI pipelines tha
 need to parse violations without grepping plain text:
 
 ```bash
-python src/cnamecheck.py --output-format json --include "source/**" \
+python src/cstylecheck.py --output-format json --include "source/**" \
     | python -c "import sys,json; d=json.load(sys.stdin); print(d['summary'])"
 ```
 
@@ -41,10 +41,10 @@ Scanning** — upload the file as an artifact and GitHub displays inline PR
 annotations without a custom action parsing step:
 
 ```yaml
-# .github/workflows/namecheck.yml
+# .github/workflows/cstylecheck.yml
 - name: Run CStyleCheck
   run: |
-    python src/cnamecheck.py \
+    python src/cstylecheck.py \
       --output-format sarif \
       --include "source/**/*.c" \
       --log results.sarif

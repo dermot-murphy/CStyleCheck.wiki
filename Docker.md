@@ -7,14 +7,14 @@ docker run --rm \
   -v "$(pwd):/repo" \
   ghcr.io/<owner>/CStyleCheck:latest \
   --verbose \
-  --config /app/naming_convention.yaml \
+  --config /app/cstylecheck_rules.yaml \
   /repo/source/**/*.c /repo/source/**/*.h
 ```
 
 **Windows CMD** (note forward slashes and drive letter):
 ```cmd
 docker run --rm -v "C:/MyProject:/repo" ghcr.io/<owner>/CStyleCheck:latest ^
-  --config /app/naming_convention.yaml ^
+  --config /app/cstylecheck_rules.yaml ^
   --include "/repo/source/**/*.c" --include "/repo/source/**/*.h"
 ```
 

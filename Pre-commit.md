@@ -11,10 +11,10 @@ repos:
   - repo: https://github.com/dermot-murphy/CStyleCheck
     rev: v1.0.0        # pin to a release tag
     hooks:
-      - id: cnamecheck
+      - id: cstylecheck
         args:
           - --config
-          - naming_convention.yaml    # path to your config inside the repo
+          - cstylecheck_rules.yaml    # path to your config inside the repo
 ```
 
 Run `pre-commit install` once, then on every `git commit` CStyleCheck will
@@ -26,18 +26,18 @@ All CStyleCheck CLI flags work via `args`:
 
 ```yaml
 hooks:
-  - id: cnamecheck
+  - id: cstylecheck
     args:
       - --config
-      - tools/namecheck/naming_convention.yaml
+      - tools/cstylecheck/cstylecheck_rules.yaml
       - --aliases
-      - tools/namecheck/aliases.txt
-      - --exclusions
-      - tools/namecheck/exclusions.yml
+      - tools/cstylecheck/cstylecheck_aliases.txt
+      - --cstylecheck_exclusions
+      - tools/cstylecheck/cstylecheck_exclusions.yml
       - --defines
-      - tools/namecheck/project.defines
+      - tools/cstylecheck/project.defines
       - --copyright
-      - tools/namecheck/copyright_header.txt
+      - tools/cstylecheck/copyright_header.txt
       - --warnings-as-errors
 ```
 
@@ -60,9 +60,9 @@ The package is also directly installable for use outside pre-commit:
 ```bash
 pip install .           # from the repo root
 # or
-pipx install .          # isolated install, adds cnamecheck to PATH
+pipx install .          # isolated install, adds cstylecheck to PATH
 
-cnamecheck --config naming_convention.yaml source/**/*.c source/**/*.h
+cstylecheck --config cstylecheck_rules.yaml source/**/*.c source/**/*.h
 ```
 
 ---

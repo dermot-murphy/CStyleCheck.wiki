@@ -21,13 +21,13 @@ range is accepted.
 ```
 
 ```bash
-python src/cnamecheck.py --copyright src/copyright_header.txt source/**/*.c
+python src/cstylecheck.py --copyright src/copyright_header.txt source/**/*.c
 ```
 
 A file with a different year (`(C) Copyright 2021`) passes; a file with the
 wrong company name or a missing SPDX line fails.
 
-Configure in `naming_convention.yaml` under `misc.copyright_header`:
+Configure in `cstylecheck_rules.yaml` under `misc.copyright_header`:
 
 ```yaml
 misc:
@@ -51,7 +51,7 @@ blank line.
                          ← one blank line here
 ```
 
-Configure in `naming_convention.yaml` under `misc.eof_comment`:
+Configure in `cstylecheck_rules.yaml` under `misc.eof_comment`:
 
 ```yaml
 misc:
@@ -126,8 +126,8 @@ Rule ID: `misc.eof_comment` · Default severity: `warning`
 - **Struct member abbreviations** — `structs.allowed_abbreviations` permits
   uppercase tokens (e.g. `FIFO`, `CRC`) inside `lower_snake` member names.
 
-- **Independent test configuration** — `tests/naming_convention.yaml` is kept
-  separate from `src/naming_convention.yaml` so production tuning never breaks
+- **Independent test configuration** — `tests/cstylecheck_rules.yaml` is kept
+  separate from `src/cstylecheck_rules.yaml` so production tuning never breaks
   test assertions.
 
 ---
