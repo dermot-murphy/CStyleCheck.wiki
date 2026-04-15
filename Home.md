@@ -4,7 +4,7 @@
 [![Naming Convention](https://github.com/dermot-murphy/CStyleCheck/actions/workflows/cstylecheck_rules.yml/badge.svg)](https://github.com/dermot-murphy/CStyleCheck/actions/workflows/cstylecheck_rules.yml)
 [![Docker](https://github.com/dermot-murphy/CStyleCheck/actions/workflows/docker_publish.yml/badge.svg)](https://github.com/dermot-murphy/CStyleCheck/actions/workflows/docker_publish.yml)
 
-![Logo]([https://github.com/dermot-murphy/CStyleCheck/blob/main/logo/cstylecheck.png](https://github.com/dermot-murphy/CStyleCheck/blob/main/logo/cstylecheck.png))
+![Logo](logo/cstylecheck.png)
 Embedded C Style Compliance Checker for GitHub Actions / pre-commit hooks.
 Implements **Barr-C:2018** and MISRA-C complementary rules across **50 rule IDs**.
 📖 **[Rules and Configuration Reference](Rules-and-Configuration.md)** — full
