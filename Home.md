@@ -1,7 +1,7 @@
 # CStyleCheck
 
 [![Tests](https://github.com/dermot-murphy/CStyleCheck/actions/workflows/cstylecheck_tests.yml/badge.svg)](https://github.com/dermot-murphy/CStyleCheck/actions/workflows/cstylecheck_tests.yml)
-[![Naming Convention](https://github.com/dermot-murphy/CStyleCheck/actions/workflows/rules.yml/badge.svg)](https://github.com/dermot-murphy/CStyleCheck/actions/workflows/rules.yml)
+[![Naming Convention](https://github.com/dermot-murphy/CStyleCheck/actions/workflows/rules.yml/badge.svg)](https://github.com/dermot-murphy/CStyleCheck/actions/workflows/cstylecheck_rules.yml)
 [![Docker](https://github.com/dermot-murphy/CStyleCheck/actions/workflows/docker_publish.yml/badge.svg)](https://github.com/dermot-murphy/CStyleCheck/actions/workflows/docker_publish.yml)
 
 ![Logo](https://raw.githubusercontent.com/dermot-murphy/CStyleCheck/main/logo/cstylecheck.jpg)
