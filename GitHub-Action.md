@@ -6,10 +6,10 @@ root.
 ### Minimal usage
 
 ```yaml
-# .github/workflows/cstylecheck_rules.yml
+# .github/workflows/rules.yml
 - uses: dermot-murphy/CStyleCheck@v1
   with:
-    config: src/cstylecheck_rules.yaml
+    config: src/rules.yml
 ```
 
 ### Full example with Code Scanning
@@ -27,15 +27,15 @@ jobs:
         id: cstylecheck
         uses: dermot-murphy/CStyleCheck@v1
         with:
-          config: src/cstylecheck_rules.yaml
+          config: src/rules.yml
           include: |
             source/**/*.c
             source/**/*.h
           exclude: |
             source/cots/
-          aliases:    src/cstylecheck_aliases.txt
-          cstylecheck_exclusions: src/cstylecheck_exclusions.yml
-          defines:    src/project.defines
+          aliases:    src/aliases.txt
+          exclusions: src/exclusions.yml
+          defines:    src/defines.txt
           copyright:  src/copyright_header.txt
           fail-on:    error
           sarif-file: results/cstylecheck.sarif
@@ -58,13 +58,13 @@ jobs:
 
 | Input | Description | Default |
 |---|---|---|
-| `config` | YAML rule config file | `src/cstylecheck_rules.yaml` |
+| `config` | YAML rule config file | `src/rules.yml` |
 | `include` | Newline-separated glob patterns to scan | `source/**/*.c` + `.h` |
 | `exclude` | Newline-separated glob patterns to exclude | — |
 | `options-file` | Options file path (`--options-file`) | — |
 | `defines` | Project defines file (`--defines`) | — |
 | `aliases` | Module alias map (`--aliases`) | — |
-| `cstylecheck_exclusions` | Per-file rule exclusion YAML (`--cstylecheck_exclusions`) | — |
+| `exclusions` | Per-file rule exclusion YAML (`--exclusions`) | — |
 | `copyright` | Copyright block comment template (`--copyright`) | — |
 | `baseline-file` | Baseline JSON to suppress known violations | — |
 | `warnings-as-errors` | Promote warnings to errors | `false` |

@@ -3,7 +3,7 @@
 ### Test workflow (`cstylecheck_tests.yml`)
 Triggers on pushes touching `src/` (including dictionary files), `tests/`, or `requirements.txt`.
 
-### Linter workflow (`cstylecheck_rules.yml`)
+### Linter workflow (`rules.yml`)
 Triggers on pushes/PRs touching C source. Publishes a violation-trend page and badge.
 
 ### Docker workflow (`docker_publish.yml`)

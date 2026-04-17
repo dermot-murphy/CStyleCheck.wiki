@@ -8,11 +8,11 @@
 
 | Field | Value | Field | Value |
 |---|---|---|---|
-| **Document ID** | CNC-SUP9-001 | **Version** | 1.0 |
-| **Project** | CNameCheck | **Date** | 2026-04-12 |
-| **Status** | Draft | **Classification** | Internal |
-| **Author** | Dermot Murphy | **Reviewer** | \<Reviewer Name\> |
-| **Approver** | \<Approver Name\> | **Related Process** | SUP.9 |
+| **Document ID** | CSC-SUP9-001 | **Version** | 1.0 |
+| **Project** | CStyleCheck | **Date** | 2026-04-12 |
+| **Status** | Released | **Classification** | Internal |
+| **Author** | Claude | **Reviewer** | Dermot Murphy |
+| **Approver** | Dermot Murphy | **Related Process** | SUP.9 |
 
 ---
 
@@ -20,13 +20,13 @@
 
 | Version | Date | Author | Description of Change |
 |---|---|---|---|
-| 1.0 | 2026-04-12 | Dermot Murphy | Initial release |
+| 1.0 | 2026-04-12 | Claude | Initial release |
 
 ---
 
 ## 3. Purpose & Scope
 
-This Problem Resolution Management Plan defines the process for recording, classifying, investigating, resolving, and closing problems identified in **CNameCheck v1.0.0**. It satisfies **Automotive SPICE® PAM v4.0, SUP.9 — Problem Resolution Management**.
+This Problem Resolution Management Plan defines the process for recording, classifying, investigating, resolving, and closing problems identified in **CStyleCheck v1.0.0**. It satisfies **Automotive SPICE® PAM v4.0, SUP.9 — Problem Resolution Management**.
 
 A **problem** is any unintended behaviour, defect, failure, or non-conformance discovered in any work product — including source code, test cases, documentation, configuration files, or CI workflows.
 
@@ -34,10 +34,10 @@ A **problem** is any unintended behaviour, defect, failure, or non-conformance d
 
 | Document ID | Title | Version |
 |---|---|---|
-| CNC-MAN3-001 | Project Management Plan | 1.0 |
-| CNC-SUP8-001 | Configuration Management Plan | 1.1 |
-| CNC-SUP10-001 | Change Request Management Plan | 1.0 |
-| CNC-SUP1-001 | Quality Assurance Plan | 1.0 |
+| CSC-MAN3-001 | Project Management Plan | 1.0 |
+| CSC-SUP8-001 | Configuration Management Plan | 1.1 |
+| CSC-SUP10-001 | Change Request Management Plan | 1.0 |
+| CSC-SUP1-001 | Quality Assurance Plan | 1.0 |
 
 ---
 
@@ -72,7 +72,7 @@ A **problem** is any unintended behaviour, defect, failure, or non-conformance d
 
 Problems may be identified by:
 
-- Automated CI failures (`cnamecheck_tests.yml`, `naming_convention.yml`, `docker_publish.yml`)
+- Automated CI failures (`cstylecheck_tests.yml`, `rules.yml`, `docker_publish.yml`)
 - Manual testing during development or qualification
 - User reports via GitHub Issues
 - ASPICE assessment findings
@@ -91,15 +91,15 @@ Minimum required fields when raising an Issue:
 | **Steps to reproduce** | Minimal source file or command that triggers the problem |
 | **Expected behaviour** | What the correct behaviour should be |
 | **Actual behaviour** | What actually happened |
-| **Affected work products** | Which CIs (e.g., CI-001 `cnamecheck.py`) are affected |
+| **Affected work products** | Which CIs (e.g., CI-001 `cstylecheck.py`) are affected |
 
 ### 5.2 Triage and Investigation
 
-1. Issue is assigned to Dermot Murphy (sole maintainer for v1.0.0)
+1. Issue is assigned to Claude (sole maintainer for v1.0.0)
 2. Severity label is confirmed or revised
 3. Root cause is investigated:
-   - For code defects: identify affected unit(s) from CNC-SWE3-001
-   - For test defects: identify affected test case from CNC-SWE4-001
+   - For code defects: identify affected unit(s) from CSC-SWE3-001
+   - For test defects: identify affected test case from CSC-SWE4-001
    - For documentation defects: identify affected work product and document ID
 4. If not reproducible or not a defect: close Issue as `Rejected` with explanation
 5. Root cause documented in the GitHub Issue comment thread
@@ -116,7 +116,7 @@ Fix commit messages must reference the Issue: `Fixes #<issue-id>: <description>`
 
 ### 5.4 Verification of Fix
 
-1. CI must pass (`cnamecheck_tests.yml`) on the fix branch
+1. CI must pass (`cstylecheck_tests.yml`) on the fix branch
 2. A regression test must be added to `tests/test_improvements.py` (or appropriate test module) to prevent recurrence — this is mandatory for SEV-1 and SEV-2
 3. The regression test must explicitly reference the Issue ID in a comment: `# Regression test for GitHub Issue #<id>`
 4. Pull request is reviewed; at least one approval required before merge
@@ -132,7 +132,7 @@ Fix commit messages must reference the Issue: `Fixes #<issue-id>: <description>`
 
 ## 6. Problem Report Register
 
-The GitHub Issues board at `https://github.com/dermot-murphy/CNameCheck/issues` serves as the problem report register. Filter by `bug` label for problem reports.
+The GitHub Issues board at `https://github.com/dermot-murphy/CStyleCheck/issues` serves as the problem report register. Filter by `bug` label for problem reports.
 
 Summary view (updated per release):
 
@@ -169,12 +169,12 @@ The following problems were identified and resolved during v1.0.0 development:
 
 | Role | Name | Signature / Electronic Approval | Date |
 |---|---|---|---|
-| Author | Dermot Murphy | | 2026-04-12 |
-| Technical Reviewer | \<Name\> | | |
-| Quality Assurance | \<Name\> | | |
-| Approver | \<Name\> | | |
+| Author | Claude | Approved | 2026-04-15 |
+| Technical Reviewer | Dermot Murphy | Approved | 2026-04-15 |
+| Quality Assurance | Dermot Murphy | Approved | 2026-04-15 |
+| Approver | Dermot Murphy | Approved | 2026-04-15 |
 
-> **⚠️ Important:** All SEV-1 problems must be resolved before the v1.0.0 release baseline is created. SEV-2 problems require a resolution plan approved before release. This plan must be placed under configuration management (SUP.8) upon approval.
+> **Note:** This document is under configuration management (SUP.8). Post-approval changes require a change request (SUP.10) and a new document version.
 
 ---
 

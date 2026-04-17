@@ -24,29 +24,29 @@
 [[Documentation Index|ASPICE-Index]]
 
 *System Engineering*
-- [[CNameCheck SYS2 System Requirements|ASPICE-CNameCheck-SYS2-System-Requirements]]
-- [[CNameCheck SYS3 System Architecture|ASPICE-CNameCheck-SYS3-System-Architecture]]
-- [[CNameCheck SYS4 Integration Test Spec|ASPICE-CNameCheck-SYS4-Integration-Test-Spec]]
-- [[CNameCheck SYS5 System Verification|ASPICE-CNameCheck-SYS5-System-Verification]]
+- [[SYS2 System Requirements|ASPICE-SYS2-System-Requirements]]
+- [[SYS3 System Architecture|ASPICE-SYS3-System-Architecture]]
+- [[SYS4 Integration Test Spec|ASPICE-SYS4-Integration-Test-Spec]]
+- [[SYS5 System Verification|ASPICE-SYS5-System-Verification]]
 
 *Software Engineering*
-- [[CNameCheck SWE1 SW Requirements|ASPICE-CNameCheck-SWE1-SW-Requirements]]
-- [[CNameCheck SWE2 SW Architecture|ASPICE-CNameCheck-SWE2-SW-Architecture]]
-- [[CNameCheck SWE3 Detailed Design|ASPICE-CNameCheck-SWE3-Detailed-Design]]
-- [[CNameCheck SWE4 Unit Verification|ASPICE-CNameCheck-SWE4-Unit-Verification]]
-- [[CNameCheck SWE5 Integration Test|ASPICE-CNameCheck-SWE5-Integration-Test]]
-- [[CNameCheck SWE6 Qualification Test|ASPICE-CNameCheck-SWE6-Qualification-Test]]
+- [[SWE1 SW Requirements|ASPICE-SWE1-SW-Requirements]]
+- [[SWE2 SW Architecture|ASPICE-SWE2-SW-Architecture]]
+- [[SWE3 Detailed Design|ASPICE-SWE3-Detailed-Design]]
+- [[SWE4 Unit Verification|ASPICE-SWE4-Unit-Verification]]
+- [[SWE5 Integration Test|ASPICE-SWE5-Integration-Test]]
+- [[SWE6 Qualification Test|ASPICE-SWE6-Qualification-Test]]
 
 *Management*
-- [[CNameCheck MAN3 Project Management Plan|ASPICE-CNameCheck-MAN3-Project-Management-Plan]]
-- [[CNameCheck MAN5 Risk Management Plan|ASPICE-CNameCheck-MAN5-Risk-Management-Plan]]
+- [[MAN3 Project Management Plan|ASPICE-MAN3-Project-Management-Plan]]
+- [[MAN5 Risk Management Plan|ASPICE-MAN5-Risk-Management-Plan]]
 
 *Support Processes*
-- [[CNameCheck ACQ4 Supplier Monitoring Plan|ASPICE-CNameCheck-ACQ4-Supplier-Monitoring-Plan]]
-- [[CNameCheck SUP10 Change Request Plan|ASPICE-CNameCheck-SUP10-Change-Request-Plan]]
-- [[CNameCheck SUP1 Quality Assurance Plan|ASPICE-CNameCheck-SUP1-Quality-Assurance-Plan]]
-- [[CNameCheck SUP8 CM Plan|ASPICE-CNameCheck-SUP8-CM-Plan]]
-- [[CNameCheck SUP9 Problem Resolution Plan|ASPICE-CNameCheck-SUP9-Problem-Resolution-Plan]]
+- [[ACQ4 Supplier Monitoring Plan|ASPICE-ACQ4-Supplier-Monitoring-Plan]]
+- [[SUP10 Change Request Plan|ASPICE-SUP10-Change-Request-Plan]]
+- [[SUP1 Quality Assurance Plan|ASPICE-SUP1-Quality-Assurance-Plan]]
+- [[SUP8 CM Plan|ASPICE-SUP8-CM-Plan]]
+- [[SUP9 Problem Resolution Plan|ASPICE-SUP9-Problem-Resolution-Plan]]
 
 *Capability Level 2*
-- [[CNameCheck PA2 Capability Records|ASPICE-CNameCheck-PA2-Capability-Records]]
+- [[PA2 Capability Records|ASPICE-PA2-Capability-Records]]

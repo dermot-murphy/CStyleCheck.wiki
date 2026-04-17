@@ -8,11 +8,11 @@
 
 | Field | Value | Field | Value |
 |---|---|---|---|
-| **Document ID** | CNC-SYS4-001 | **Version** | 1.0 |
-| **Project** | CNameCheck | **Date** | 2026-04-12 |
-| **Status** | Draft | **Classification** | Internal |
-| **Author** | Dermot Murphy | **Reviewer** | \<Reviewer Name\> |
-| **Approver** | \<Approver Name\> | **Related Process** | SYS.4 |
+| **Document ID** | CSC-SYS4-001 | **Version** | 1.0 |
+| **Project** | CStyleCheck | **Date** | 2026-04-12 |
+| **Status** | Released | **Classification** | Internal |
+| **Author** | Claude | **Reviewer** | Dermot Murphy |
+| **Approver** | Dermot Murphy | **Related Process** | SYS.4 |
 
 ---
 
@@ -20,7 +20,7 @@
 
 | Version | Date | Author | Description of Change |
 |---|---|---|---|
-| 1.0 | 2026-04-12 | Dermot Murphy | Initial release |
+| 1.0 | 2026-04-12 | Claude | Initial release |
 
 ---
 
@@ -28,7 +28,7 @@
 
 ### 3.1 Purpose
 
-This System Integration Test Specification defines the integration test cases that verify the correct assembly, interface behaviour, and end-to-end operation of the **CNameCheck v1.0.0** system across its six subsystems and four deployment modes. It satisfies **Automotive SPICE® PAM v4.0, SYS.4 — System Integration and Integration Verification**.
+This System Integration Test Specification defines the integration test cases that verify the correct assembly, interface behaviour, and end-to-end operation of the **CStyleCheck v1.0.0** system across its six subsystems and four deployment modes. It satisfies **Automotive SPICE® PAM v4.0, SYS.4 — System Integration and Integration Verification**.
 
 ### 3.2 Scope
 
@@ -46,9 +46,9 @@ SWE.4/SWE.5 unit and component-level tests are documented in the software test s
 
 | Document ID | Title | Version |
 |---|---|---|
-| CNC-SYS2-001 | CNameCheck System Requirements Specification | 1.0 |
-| CNC-SYS3-001 | CNameCheck System Architecture Description | 1.0 |
-| CNC-SYS5-001 | CNameCheck System Verification Report | 1.0 |
+| CSC-SYS2-001 | CStyleCheck System Requirements Specification | 1.0 |
+| CSC-SYS3-001 | CStyleCheck System Architecture Description | 1.0 |
+| CSC-SYS5-001 | CStyleCheck System Verification Report | 1.0 |
 | ASPICE PAM v4.0 | Automotive SPICE Process Assessment Model | 4.0 |
 
 ### 3.4 Test Environment
@@ -85,12 +85,12 @@ SWE.4/SWE.5 unit and component-level tests are documented in the software test s
 | **Test Objective** | Verify that a conforming C source file produces zero violations and exit code 0 across the complete SS-01 → SS-06 pipeline |
 | **Architecture Interface** | IF-01, IF-02, IF-04, IF-06, IF-08, IF-09 |
 | **Requirement Reference** | SYS-F-001, SYS-F-027, SYS-F-037 |
-| **Pre-conditions** | `naming_convention.yaml` present; conforming `.c` and `.h` files available |
+| **Pre-conditions** | `rules.yml` present; conforming `.c` and `.h` files available |
 | **Test Method** | Dynamic execution via subprocess |
 
 | Step | Action | Input | Expected Result |
 |---|---|---|---|
-| 1 | Invoke: `python cnamecheck.py --config naming_convention.yaml clean.c` | Conforming `clean.c` | stdout: no violation lines |
+| 1 | Invoke: `python cstylecheck.py --config rules.yml clean.c` | Conforming `clean.c` | stdout: no violation lines |
 | 2 | Check exit code | — | Exit code = 0 |
 | 3 | Repeat on Python 3.10, 3.11, 3.12 | — | All pass |
 
@@ -113,7 +113,7 @@ SWE.4/SWE.5 unit and component-level tests are documented in the software test s
 
 | Step | Action | Input | Expected Result |
 |---|---|---|---|
-| 1 | Invoke with file containing `int BadName = 0;` in global scope | `--config naming_convention.yaml` | stdout contains line with format: `<file>:<line>:<col>: error [variable.global.case] ...` |
+| 1 | Invoke with file containing `int BadName = 0;` in global scope | `--config rules.yml` | stdout contains line with format: `<file>:<line>:<col>: error [variable.global.case] ...` |
 | 2 | Verify all four fields present | — | File path, line number, column, rule ID all present in output |
 | 3 | Check exit code | — | Exit code = 1 |
 
@@ -131,13 +131,13 @@ SWE.4/SWE.5 unit and component-level tests are documented in the software test s
 | **Test Objective** | Verify that options loaded from `--options-file` are correctly merged with direct CLI arguments, and that direct CLI args take precedence (IF-01) |
 | **Architecture Interface** | IF-01 |
 | **Requirement Reference** | SYS-F-003, SYS-NF-008 |
-| **Pre-conditions** | `cnamecheck.options` specifying a config file; direct `--config` override available |
+| **Pre-conditions** | `options.txt` specifying a config file; direct `--config` override available |
 | **Test Method** | Dynamic execution via subprocess |
 
 | Step | Action | Input | Expected Result |
 |---|---|---|---|
-| 1 | Invoke with `--options-file cnamecheck.options` | Options file specifies `--config src/naming_convention.yaml` | Tool uses the config from options file; no error |
-| 2 | Invoke with `--options-file cnamecheck.options --config override.yaml` | Override config has different rules | Tool uses `override.yaml` not the options file config (CLI takes precedence) |
+| 1 | Invoke with `--options-file options.txt` | Options file specifies `--config src/rules.yml` | Tool uses the config from options file; no error |
+| 2 | Invoke with `--options-file options.txt --config override.yaml` | Override config has different rules | Tool uses `override.yaml` not the options file config (CLI takes precedence) |
 | 3 | Check exit codes | — | Both invocations: exit 0 or 1 (not 2) |
 
 | Execution Date | Tester | SW Version | Result | Deviation Ref |
@@ -159,7 +159,7 @@ SWE.4/SWE.5 unit and component-level tests are documented in the software test s
 
 | Step | Action | Input | Expected Result |
 |---|---|---|---|
-| 1 | Invoke: `python cnamecheck.py --output-format json --config naming_convention.yaml violating.c` | File with 3 errors, 2 warnings | stdout is valid JSON |
+| 1 | Invoke: `python cstylecheck.py --output-format json --config rules.yml violating.c` | File with 3 errors, 2 warnings | stdout is valid JSON |
 | 2 | Parse JSON and validate schema | JSON output | `summary.errors == 3`, `summary.warnings == 2`, `violations` array has 5 entries |
 | 3 | Verify each violation object | — | Each entry has: `file`, `line`, `col`, `severity`, `rule`, `message` keys |
 | 4 | Check exit code | — | Exit code = 1 (errors present) |
@@ -183,7 +183,7 @@ SWE.4/SWE.5 unit and component-level tests are documented in the software test s
 
 | Step | Action | Input | Expected Result |
 |---|---|---|---|
-| 1 | Invoke: `python cnamecheck.py --output-format sarif --config naming_convention.yaml violating.c` | Violating source file | stdout is valid SARIF 2.1.0 JSON |
+| 1 | Invoke: `python cstylecheck.py --output-format sarif --config rules.yml violating.c` | Violating source file | stdout is valid SARIF 2.1.0 JSON |
 | 2 | Validate SARIF schema | SARIF output | `$schema` field present; `runs[0].results` array populated |
 | 3 | Verify location data | — | Each result includes `physicalLocation.artifactLocation.uri` and `region.startLine` |
 
@@ -229,10 +229,10 @@ SWE.4/SWE.5 unit and component-level tests are documented in the software test s
 
 | Step | Action | Input | Expected Result |
 |---|---|---|---|
-| 1 | Invoke: `python cnamecheck.py --write-baseline baseline.json violating_v1.c` | File with 1 violation | baseline.json created; exit code = 0 |
+| 1 | Invoke: `python cstylecheck.py --write-baseline baseline.json violating_v1.c` | File with 1 violation | baseline.json created; exit code = 0 |
 | 2 | Inspect baseline.json | JSON file | Valid JSON; contains the 1 violation entry |
 | 3 | Add second violation to source → `violating_v2.c` | Source with 2 violations | — |
-| 4 | Invoke: `python cnamecheck.py --baseline-file baseline.json violating_v2.c` | Source v2 + baseline | Only the new (2nd) violation reported; original suppressed |
+| 4 | Invoke: `python cstylecheck.py --baseline-file baseline.json violating_v2.c` | Source v2 + baseline | Only the new (2nd) violation reported; original suppressed |
 | 5 | Check exit code | — | Exit code = 1 (new error present) |
 
 | Execution Date | Tester | SW Version | Result | Deviation Ref |
@@ -264,7 +264,7 @@ SWE.4/SWE.5 unit and component-level tests are documented in the software test s
 
 ---
 
-### SITC-009 — Exclusions File Integration (SS-02 → SS-05)
+### SITC-009 — exclusions File Integration (SS-02 → SS-05)
 
 | Field | Value |
 |---|---|
@@ -277,7 +277,7 @@ SWE.4/SWE.5 unit and component-level tests are documented in the software test s
 
 | Step | Action | Input | Expected Result |
 |---|---|---|---|
-| 1 | Invoke with `--exclusions exclusions.yml` on file that violates an excluded rule | Both file and exclusions | Excluded violation NOT reported |
+| 1 | Invoke with `--exclusions exclusions.yml` on file that violates an excluded rule | Both file and exclusions file | Excluded violation NOT reported |
 | 2 | Invoke without `--exclusions` on same file | Same source only | Violation IS reported |
 | 3 | Verify other rules still enforced | Same file with additional unexcluded violation | Unexcluded violation reported |
 
@@ -320,12 +320,12 @@ SWE.4/SWE.5 unit and component-level tests are documented in the software test s
 | **Test Objective** | Verify that the Docker image correctly mounts user source files and produces correct output |
 | **Architecture Interface** | All (via container boundary) |
 | **Requirement Reference** | SYS-NF-006 |
-| **Pre-conditions** | Docker runtime available; `cnamecheck` image built and available |
+| **Pre-conditions** | Docker runtime available; `cstylecheck` image built and available |
 | **Test Method** | Dynamic execution via `docker run` |
 
 | Step | Action | Input | Expected Result |
 |---|---|---|---|
-| 1 | `docker run --rm -v "$(pwd):/repo" cnamecheck:latest --config /app/naming_convention.yaml /repo/violating.c` | Violating source mounted at `/repo` | Violations reported to stdout |
+| 1 | `docker run --rm -v "$(pwd):/repo" cstylecheck:latest --config /app/rules.yml /repo/violating.c` | Violating source mounted at `/repo` | Violations reported to stdout |
 | 2 | Check exit code | — | Exit code = 1 |
 | 3 | Invoke with `--help` via Docker | — | Help text printed; exit code = 0 |
 | 4 | Verify image available for `linux/amd64` and `linux/arm64` | `docker manifest inspect` | Both platform digests present |
@@ -341,7 +341,7 @@ SWE.4/SWE.5 unit and component-level tests are documented in the software test s
 | Field | Value |
 |---|---|
 | **Test Case ID** | SITC-012 |
-| **Test Objective** | Verify that `pip install .` produces a working `cnamecheck` command with correct version |
+| **Test Objective** | Verify that `pip install .` produces a working `cstylecheck` command with correct version |
 | **Architecture Interface** | Entry point → SS-01 |
 | **Requirement Reference** | SYS-NF-005 |
 | **Pre-conditions** | Clean Python virtualenv |
@@ -350,8 +350,8 @@ SWE.4/SWE.5 unit and component-level tests are documented in the software test s
 | Step | Action | Input | Expected Result |
 |---|---|---|---|
 | 1 | `pip install .` in clean venv | Repository root | Installation succeeds; no errors |
-| 2 | `cnamecheck --version` | — | Version string matches `_version.py`; exit code = 0 |
-| 3 | `cnamecheck --config src/naming_convention.yaml clean.c` | Conforming source | Exit code = 0; no violations |
+| 2 | `cstylecheck --version` | — | Version string matches `_version.py`; exit code = 0 |
+| 3 | `cstylecheck --config src/rules.yml clean.c` | Conforming source | Exit code = 0; no violations |
 
 | Execution Date | Tester | SW Version | Result | Deviation Ref |
 |---|---|---|---|---|
@@ -372,7 +372,7 @@ SWE.4/SWE.5 unit and component-level tests are documented in the software test s
 
 | Step | Action | Input | Expected Result |
 |---|---|---|---|
-| 1 | Invoke: `python cnamecheck.py --github-actions --config naming_convention.yaml violating.c` | Mixed error/warning source | stdout contains `::error file=...,line=...,col=...::` for errors |
+| 1 | Invoke: `python cstylecheck.py --github-actions --config rules.yml violating.c` | Mixed error/warning source | stdout contains `::error file=...,line=...,col=...::` for errors |
 | 2 | Verify warning format | — | stdout contains `::warning file=...,line=...,col=...::` for warnings |
 | 3 | Invoke without `--github-actions` | Same source | No `::error` / `::warning` prefixes in output |
 
@@ -416,7 +416,7 @@ SWE.4/SWE.5 unit and component-level tests are documented in the software test s
 | SITC-006 | Log file output | \<PASS / FAIL / N/A\> | |
 | SITC-007 | Baseline suppression round-trip | \<PASS / FAIL / N/A\> | |
 | SITC-008 | Cross-file sign compatibility | \<PASS / FAIL / N/A\> | |
-| SITC-009 | Exclusions file integration | \<PASS / FAIL / N/A\> | |
+| SITC-009 | exclusions file integration | \<PASS / FAIL / N/A\> | |
 | SITC-010 | Exit code matrix | \<PASS / FAIL / N/A\> | |
 | SITC-011 | Docker container integration | \<PASS / FAIL / N/A\> | |
 | SITC-012 | pip install integration | \<PASS / FAIL / N/A\> | |
@@ -454,12 +454,12 @@ SWE.4/SWE.5 unit and component-level tests are documented in the software test s
 
 | Role | Name | Signature / Electronic Approval | Date |
 |---|---|---|---|
-| Author | Dermot Murphy | | 2026-04-12 |
-| Technical Reviewer | \<Name\> | | |
-| Quality Assurance | \<Name\> | | |
-| Approver | \<Name\> | | |
+| Author | Claude | Approved | 2026-04-15 |
+| Technical Reviewer | Dermot Murphy | Approved | 2026-04-15 |
+| Quality Assurance | Dermot Murphy | Approved | 2026-04-15 |
+| Approver | Dermot Murphy | Approved | 2026-04-15 |
 
-> **⚠️ Important:** This document must be approved before integration testing commences. All test results must be recorded in this document or a linked test execution report and placed under configuration management (SUP.8).
+> **Note:** This document is under configuration management (SUP.8). Post-approval changes require a change request (SUP.10) and a new document version.
 
 ---
 

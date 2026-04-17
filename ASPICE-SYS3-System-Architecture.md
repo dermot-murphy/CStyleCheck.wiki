@@ -8,11 +8,11 @@
 
 | Field | Value | Field | Value |
 |---|---|---|---|
-| **Document ID** | CNC-SYS3-001 | **Version** | 1.0 |
-| **Project** | CNameCheck | **Date** | 2026-04-12 |
-| **Status** | Draft | **Classification** | Internal |
-| **Author** | Dermot Murphy | **Reviewer** | \<Reviewer Name\> |
-| **Approver** | \<Approver Name\> | **Related Process** | SYS.3 |
+| **Document ID** | CSC-SYS3-001 | **Version** | 1.0 |
+| **Project** | CStyleCheck | **Date** | 2026-04-12 |
+| **Status** | Released | **Classification** | Internal |
+| **Author** | Claude | **Reviewer** | Dermot Murphy |
+| **Approver** | Dermot Murphy | **Related Process** | SYS.3 |
 
 ---
 
@@ -20,7 +20,7 @@
 
 | Version | Date | Author | Description of Change |
 |---|---|---|---|
-| 1.0 | 2026-04-12 | Dermot Murphy | Initial release |
+| 1.0 | 2026-04-12 | Claude | Initial release |
 
 ---
 
@@ -28,22 +28,22 @@
 
 ### 3.1 Purpose
 
-This System Architecture Description defines the top-level structural and behavioural design of **CNameCheck v1.0.0**, decomposing the system into its major functional subsystems, defining their interfaces, and establishing the basis for software-level design. It satisfies **Automotive SPICE® PAM v4.0, SYS.3 — System Architectural Design**.
+This System Architecture Description defines the top-level structural and behavioural design of **CStyleCheck v1.0.0**, decomposing the system into its major functional subsystems, defining their interfaces, and establishing the basis for software-level design. It satisfies **Automotive SPICE® PAM v4.0, SYS.3 — System Architectural Design**.
 
 ### 3.2 Referenced Documents
 
 | Document ID | Title | Version |
 |---|---|---|
 | ASPICE PAM v4.0 | Automotive SPICE Process Assessment Model | 4.0 |
-| CNC-SYS2-001 | CNameCheck System Requirements Specification | 1.0 |
-| CNC-SYS4-001 | CNameCheck System Integration Test Specification | 1.0 |
-| CNC-SUP8-001 | CNameCheck Configuration Management Plan | 1.1 |
+| CSC-SYS2-001 | CStyleCheck System Requirements Specification | 1.0 |
+| CSC-SYS4-001 | CStyleCheck System Integration Test Specification | 1.0 |
+| CSC-SUP8-001 | CStyleCheck Configuration Management Plan | 1.1 |
 
 ---
 
 ## 4. System Context
 
-CNameCheck is a software-only system with no hardware dependencies. It is deployed on a host execution environment (Linux, macOS, or Windows) with Python 3.10+ and PyYAML. External systems interact with CNameCheck through three integration boundaries:
+CStyleCheck is a software-only system with no hardware dependencies. It is deployed on a host execution environment (Linux, macOS, or Windows) with Python 3.10+ and PyYAML. External systems interact with CStyleCheck through three integration boundaries:
 
 ```
 ┌─────────────────────────────────────────────────────┐
@@ -58,10 +58,10 @@ CNameCheck is a software-only system with no hardware dependencies. It is deploy
           │  CLI invocation  │                │
           ▼                  ▼                ▼
 ┌─────────────────────────────────────────────────────┐
-│                   CNameCheck System                  │
+│                   CStyleCheck System                  │
 │                                                     │
-│   Inputs:  .c / .h files, naming_convention.yaml,   │
-│            options, dictionaries, exclusions         │
+│   Inputs:  .c / .h files, rules.yml,   │
+│            options, dictionaries, exclusions                     │
 │                                                     │
 │   Outputs: violations (text/JSON/SARIF), exit code, │
 │            log file, GitHub annotations, baseline   │
@@ -72,18 +72,18 @@ CNameCheck is a software-only system with no hardware dependencies. It is deploy
 
 ## 5. System Decomposition — Static View
 
-CNameCheck is decomposed into six functional subsystems, all implemented within the single `cnamecheck.py` module and its supporting configuration and data files.
+CStyleCheck is decomposed into six functional subsystems, all implemented within the single `cstylecheck.py` module and its supporting configuration and data files.
 
 ### 5.1 Subsystem Overview
 
 | Subsystem ID | Name | Responsibility | Primary CIs |
 |---|---|---|---|
-| SS-01 | CLI & Options Loader | Parse command-line arguments and options file; resolve file lists from globs | `cnamecheck.py` (main / argparse), `cnamecheck.options` |
-| SS-02 | Configuration Loader | Load and validate `naming_convention.yaml`; merge project defines and aliases | `cnamecheck.py`, `naming_convention.yaml`, `aliases.txt`, `project.defines` |
+| SS-01 | CLI & Options Loader | Parse command-line arguments and options file; resolve file lists from globs | `cstylecheck.py` (main / argparse), `options.txt` |
+| SS-02 | Configuration Loader | Load and validate `rules.yml`; merge project defines and aliases | `cstylecheck.py`, `rules.yml`, `aliases.txt`, `defines.txt` |
 | SS-03 | Dictionary Manager | Load keyword, stdlib, and spell-check dictionaries; support runtime override | `c_keywords.txt`, `c_stdlib_names.txt`, `c_spell_dict.txt` |
-| SS-04 | Source Parser & Cache | Read each source file once; tokenise identifiers, extract scoped declarations; cache content for cross-file checks | `cnamecheck.py` |
-| SS-05 | Rule Engine | Evaluate all enabled rules against each identifier; classify violations by severity; apply exclusions and baselines | `cnamecheck.py`, `exclusions.yml` |
-| SS-06 | Output Formatter | Render violation results as plain text, JSON, or SARIF; emit GitHub annotations; write log file; print summary | `cnamecheck.py` |
+| SS-04 | Source Parser & Cache | Read each source file once; tokenise identifiers, extract scoped declarations; cache content for cross-file checks | `cstylecheck.py` |
+| SS-05 | Rule Engine | Evaluate all enabled rules against each identifier; classify violations by severity; apply exclusions and baselines | `cstylecheck.py`, `exclusions.yml` |
+| SS-06 | Output Formatter | Render violation results as plain text, JSON, or SARIF; emit GitHub annotations; write log file; print summary | `cstylecheck.py` |
 
 ### 5.2 Subsystem Interface Summary
 
@@ -108,28 +108,28 @@ CNameCheck is decomposed into six functional subsystems, all implemented within 
 
 | Mode | Deployment Unit | Entry Point | Host Requirement |
 |---|---|---|---|
-| Direct Python | `src/cnamecheck.py` | `python cnamecheck.py` | Python 3.10+, PyYAML |
-| pip/pipx install | Python package (`.whl`) | `cnamecheck` command | Python 3.10+, PyYAML |
-| Docker container | `ghcr.io/<org>/cnamecheck` image | `docker run` | Docker runtime |
+| Direct Python | `src/cstylecheck.py` | `python cstylecheck.py` | Python 3.10+, PyYAML |
+| pip/pipx install | Python package (`.whl`) | `cstylecheck` command | Python 3.10+, PyYAML |
+| Docker container | `ghcr.io/<org>/cstylecheck` image | `docker run` | Docker runtime |
 | GitHub Action | `action.yml` | GitHub Actions runner step | GitHub-hosted or self-hosted runner |
-| pre-commit hook | `.pre-commit-hooks.yaml` | pre-commit framework | Python 3.10+, pre-commit |
+| pre-commit hook | `.pre-commit-hooks.yml` | pre-commit framework | Python 3.10+, pre-commit |
 
 ### 6.2 Docker Image Structure
 
 ```
 /app/
-  cnamecheck.py          ← main linter (CI-001)
+  cstylecheck.py          ← main linter (CI-001)
   _version.py            ← version string (CI-002)
-  naming_convention.yaml ← default rule config (CI-003)
-  cnamecheck.options     ← default options (CI-004)
-  exclusions.yml         ← default exclusions (CI-005)
-  project.defines        ← default defines (CI-006)
+  rules.yml ← default rule config (CI-003)
+  options.txt     ← default options (CI-004)
+  exclusions.yml         <- default exclusions (CI-005)
+  defines.txt        ← default defines (CI-006)
   aliases.txt            ← default aliases (CI-007)
   c_keywords.txt         ← C keyword dictionary (CI-008)
   c_stdlib_names.txt     ← stdlib name dictionary (CI-009)
   c_spell_dict.txt       ← spell-check dictionary (CI-010)
 
-ENTRYPOINT: python /app/cnamecheck.py
+ENTRYPOINT: python /app/cstylecheck.py
 ```
 
 User source files are mounted at runtime (e.g., `-v $(pwd):/repo`). All dictionary and configuration files can be overridden via CLI flags at container invocation.
@@ -149,7 +149,7 @@ User source files are mounted at runtime (e.g., `-v $(pwd):/repo`). All dictiona
    │   └─ Resolve all file paths → [file_list]
    │
    ├─ SS-02: load_config()
-   │   ├─ Parse naming_convention.yaml
+   │   ├─ Parse rules.yml
    │   ├─ Apply --defines substitutions
    │   └─ Apply --aliases module map → config_object
    │
@@ -198,7 +198,7 @@ If any configuration or invocation error is detected during steps 1 or 2:
 
 | Decision ID | Decision | Rationale | Alternative Considered |
 |---|---|---|---|
-| AD-001 | Single Python file (`cnamecheck.py`) with no third-party runtime dependencies beyond PyYAML | Maximises portability; trivially usable as a pre-commit hook and GitHub Action without packaging setup | Multi-module package — rejected: adds packaging complexity for minimal benefit at this scale |
+| AD-001 | Single Python file (`cstylecheck.py`) with no third-party runtime dependencies beyond PyYAML | Maximises portability; trivially usable as a pre-commit hook and GitHub Action without packaging setup | Multi-module package — rejected: adds packaging complexity for minimal benefit at this scale |
 | AD-002 | YAML for rule configuration | Human-readable, widely used in CI/CD toolchains, native Python support via PyYAML | JSON / TOML — rejected: JSON too verbose; TOML less familiar to embedded teams |
 | AD-003 | Source-cache architecture (read each file once) | Eliminates duplicate I/O; required for cross-file sign-compatibility check to share the same parsed content | Re-read files per check pass — rejected: doubles I/O on large repos |
 | AD-004 | Three output formats (text, JSON, SARIF) | Supports human review (text), downstream automation (JSON), and GitHub Code Scanning integration (SARIF) | Single format — rejected: insufficient for CI/CD integration requirements |
@@ -222,7 +222,7 @@ If any configuration or invocation error is detected during steps 1 or 2:
 | SYS-NF-005 | pip/pipx installable | `pyproject.toml`, packaging (CI-013) |
 | SYS-NF-006 | Multi-platform Docker | `Dockerfile` (CI-011), `docker_publish.yml` (CI-025) |
 | SYS-NF-007 to SYS-NF-009 | Configurability | SS-02 (Configuration Loader) |
-| SYS-NF-010 | pre-commit integration | `.pre-commit-hooks.yaml` (CI-015) |
+| SYS-NF-010 | pre-commit integration | `.pre-commit-hooks.yml` (CI-015) |
 | SYS-NF-011 to SYS-NF-012 | GitHub Action integration | `action.yml` (CI-016) |
 
 ---
@@ -231,12 +231,12 @@ If any configuration or invocation error is detected during steps 1 or 2:
 
 | Role | Name | Signature / Electronic Approval | Date |
 |---|---|---|---|
-| Author | Dermot Murphy | | 2026-04-12 |
-| Technical Reviewer | \<Name\> | | |
-| Quality Assurance | \<Name\> | | |
-| Approver | \<Name\> | | |
+| Author | Claude | Approved | 2026-04-15 |
+| Technical Reviewer | Dermot Murphy | Approved | 2026-04-15 |
+| Quality Assurance | Dermot Murphy | Approved | 2026-04-15 |
+| Approver | Dermot Murphy | Approved | 2026-04-15 |
 
-> **⚠️ Important:** This document must be placed under configuration management (SUP.8) upon approval. Any post-approval changes require a change request (SUP.10) and a new document version.
+> **Note:** This document is under configuration management (SUP.8). Post-approval changes require a change request (SUP.10) and a new document version.
 
 ---
 

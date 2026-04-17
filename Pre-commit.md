@@ -1,12 +1,12 @@
 ## pre-commit
 
-CStyleCheck ships a `.pre-commit-hooks.yaml` so you can add it to any repo
-with two lines in `.pre-commit-config.yaml`.
+CStyleCheck ships a `.pre-commit-hooks.yml` so you can add it to any repo
+with two lines in `.pre-commit-config.yml`.
 
 ### Installation
 
 ```yaml
-# .pre-commit-config.yaml
+# .pre-commit-config.yml
 repos:
   - repo: https://github.com/dermot-murphy/CStyleCheck
     rev: v1.0.0        # pin to a release tag
@@ -14,7 +14,7 @@ repos:
       - id: cstylecheck
         args:
           - --config
-          - cstylecheck_rules.yaml    # path to your config inside the repo
+          - rules.yml    # path to your config inside the repo
 ```
 
 Run `pre-commit install` once, then on every `git commit` CStyleCheck will
@@ -29,13 +29,13 @@ hooks:
   - id: cstylecheck
     args:
       - --config
-      - tools/cstylecheck/cstylecheck_rules.yaml
+      - tools/cstylecheck/rules.yml
       - --aliases
-      - tools/cstylecheck/cstylecheck_aliases.txt
-      - --cstylecheck_exclusions
-      - tools/cstylecheck/cstylecheck_exclusions.yml
+      - tools/cstylecheck/aliases.txt
+      - --exclusions
+      - tools/cstylecheck/exclusions.yml
       - --defines
-      - tools/cstylecheck/project.defines
+      - tools/cstylecheck/defines.txt
       - --copyright
       - tools/cstylecheck/copyright_header.txt
       - --warnings-as-errors
@@ -62,7 +62,7 @@ pip install .           # from the repo root
 # or
 pipx install .          # isolated install, adds cstylecheck to PATH
 
-cstylecheck --config cstylecheck_rules.yaml source/**/*.c source/**/*.h
+cstylecheck --config rules.yml source/**/*.c source/**/*.h
 ```
 
 ---

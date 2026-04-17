@@ -8,11 +8,11 @@
 
 | Field | Value | Field | Value |
 |---|---|---|---|
-| **Document ID** | CNC-SUP10-001 | **Version** | 1.0 |
-| **Project** | CNameCheck | **Date** | 2026-04-12 |
-| **Status** | Draft | **Classification** | Internal |
-| **Author** | Dermot Murphy | **Reviewer** | \<Reviewer Name\> |
-| **Approver** | \<Approver Name\> | **Related Process** | SUP.10 |
+| **Document ID** | CSC-SUP10-001 | **Version** | 1.0 |
+| **Project** | CStyleCheck | **Date** | 2026-04-12 |
+| **Status** | Released | **Classification** | Internal |
+| **Author** | Claude | **Reviewer** | Dermot Murphy |
+| **Approver** | Dermot Murphy | **Related Process** | SUP.10 |
 
 ---
 
@@ -20,13 +20,13 @@
 
 | Version | Date | Author | Description of Change |
 |---|---|---|---|
-| 1.0 | 2026-04-12 | Dermot Murphy | Initial release |
+| 1.0 | 2026-04-12 | Claude | Initial release |
 
 ---
 
 ## 3. Purpose & Scope
 
-This Change Request Management Plan defines the process for requesting, evaluating, approving, implementing, and verifying changes to any controlled configuration item of **CNameCheck v1.0.0**. It satisfies **Automotive SPICE® PAM v4.0, SUP.10 — Change Request Management**.
+This Change Request Management Plan defines the process for requesting, evaluating, approving, implementing, and verifying changes to any controlled configuration item of **CStyleCheck v1.0.0**. It satisfies **Automotive SPICE® PAM v4.0, SUP.10 — Change Request Management**.
 
 A **change request (CR)** covers any planned modification to a baselined work product that is not a defect fix — including new features, new rules, configuration changes, documentation updates, and process improvements. Defect fixes are handled under SUP.9 but also follow this plan for their change-control steps once the fix has been accepted.
 
@@ -34,9 +34,9 @@ A **change request (CR)** covers any planned modification to a baselined work pr
 
 | Document ID | Title | Version |
 |---|---|---|
-| CNC-SUP8-001 | Configuration Management Plan | 1.1 |
-| CNC-SUP9-001 | Problem Resolution Management Plan | 1.0 |
-| CNC-MAN3-001 | Project Management Plan | 1.0 |
+| CSC-SUP8-001 | Configuration Management Plan | 1.1 |
+| CSC-SUP9-001 | Problem Resolution Management Plan | 1.0 |
+| CSC-MAN3-001 | Project Management Plan | 1.0 |
 
 ---
 
@@ -49,7 +49,7 @@ A **change request (CR)** covers any planned modification to a baselined work pr
 | **Enhancement** | `enhancement` | New rule, new output format, new CLI flag, new integration |
 | **Improvement** | `improvement` | Optimisation, UX improvement, performance improvement |
 | **Documentation** | `documentation` | Update to ASPICE documents, README, or in-code documentation |
-| **Configuration** | `config-change` | Update to `naming_convention.yaml`, `exclusions.yml`, or dictionary files |
+| **Configuration** | `config-change` | Update to `rules.yml`, `exclusions.yml`, or dictionary files |
 | **Process** | `process-change` | Update to CI workflows, Git Flow procedure, or QA activities |
 
 ### 4.2 Impact Levels
@@ -76,13 +76,13 @@ Minimum required fields when raising a CR Issue:
 | **Type label** | One of the type labels from §4.1 |
 | **Impact level** | Low / Medium / High |
 | **Motivation** | Why the change is needed; which stakeholder need or deficiency it addresses |
-| **Description** | What specifically will change; which CIs (from CNC-SUP8-001 §6.1) are affected |
+| **Description** | What specifically will change; which CIs (from CSC-SUP8-001 §6.1) are affected |
 | **Affected documents** | Which ASPICE work products require updating |
 | **Proposed target release** | Which version the change is planned for |
 
 ### 5.2 Change Evaluation
 
-1. Issue assigned to Dermot Murphy for evaluation
+1. Issue assigned to Claude for evaluation
 2. Assess: technical feasibility, effort estimate, impact on existing requirements, impact on test suite, version number implications (patch/minor/major)
 3. Check for conflicts with open Issues or other planned changes
 4. Evaluate impact on ASPICE documents — identify which WPs need revision
@@ -96,11 +96,11 @@ Minimum required fields when raising a CR Issue:
 | Medium | At least one peer review approval on the implementing pull request |
 | High | Explicit approval comment from QA role in the Issue thread before implementation begins |
 
-Changes that modify requirements (CNC-SWE1-001 or CNC-SYS2-001) always require Medium or High approval regardless of other impact assessment.
+Changes that modify requirements (CSC-SWE1-001 or CSC-SYS2-001) always require Medium or High approval regardless of other impact assessment.
 
 ### 5.4 Implementation
 
-Accepted changes are implemented following the Git Flow process defined in CNC-SUP8-001 §7:
+Accepted changes are implemented following the Git Flow process defined in CSC-SUP8-001 §7:
 
 | Change Type | Branch | Target |
 |---|---|---|
@@ -111,7 +111,7 @@ Accepted changes are implemented following the Git Flow process defined in CNC-S
 Commit messages must reference the Issue: `Implements #<issue-id>: <description>`
 
 All implementing PRs must:
-- Pass CI (`cnamecheck_tests.yml`, `naming_convention.yml`)
+- Pass CI (`cstylecheck_tests.yml`, `rules.yml`)
 - Include or update affected ASPICE documents in the same branch or a linked follow-up Issue
 - Update traceability tables if requirements are added or modified
 
@@ -139,7 +139,7 @@ When a CR is approved, the following CIs may require update:
 
 | CR Type | Likely Affected CIs |
 |---|---|
-| New rule | CI-001 (`cnamecheck.py`), CI-003 (`naming_convention.yaml`), CI-017 (test suite), CI-026 (README) |
+| New rule | CI-001 (`cstylecheck.py`), CI-003 (`rules.yml`), CI-017 (test suite), CI-026 (README) |
 | New CLI flag | CI-001, CI-013 (`pyproject.toml`), CI-016 (`action.yml`), CI-026 (README) |
 | New output format | CI-001, CI-016 (`action.yml`), CI-026 (README) |
 | Config file change | CI-003 or CI-005 to CI-010 |
@@ -152,7 +152,7 @@ All affected CIs must be updated within the same Git Flow branch as the implemen
 
 ## 7. Change Request Register
 
-The GitHub Issues board at `https://github.com/dermot-murphy/CNameCheck/issues` serves as the CR register. Filter by enhancement/improvement/documentation/config-change/process-change labels.
+The GitHub Issues board at `https://github.com/dermot-murphy/CStyleCheck/issues` serves as the CR register. Filter by enhancement/improvement/documentation/config-change/process-change labels.
 
 Summary view:
 
@@ -177,12 +177,12 @@ Summary view:
 
 | Role | Name | Signature / Electronic Approval | Date |
 |---|---|---|---|
-| Author | Dermot Murphy | | 2026-04-12 |
-| Technical Reviewer | \<Name\> | | |
-| Quality Assurance | \<Name\> | | |
-| Approver | \<Name\> | | |
+| Author | Claude | Approved | 2026-04-15 |
+| Technical Reviewer | Dermot Murphy | Approved | 2026-04-15 |
+| Quality Assurance | Dermot Murphy | Approved | 2026-04-15 |
+| Approver | Dermot Murphy | Approved | 2026-04-15 |
 
-> **⚠️ Important:** All High-impact CRs require explicit QA approval before implementation. No CR affecting released baseline CIs may be implemented without following this process. This plan must be placed under configuration management (SUP.8) upon approval.
+> **Note:** This document is under configuration management (SUP.8). Post-approval changes require a change request (SUP.10) and a new document version.
 
 ---
 

@@ -8,11 +8,11 @@
 
 | Field | Value | Field | Value |
 |---|---|---|---|
-| **Document ID** | CNC-ACQ4-001 | **Version** | 1.0 |
-| **Project** | CNameCheck | **Date** | 2026-04-12 |
-| **Status** | Draft | **Classification** | Internal |
-| **Author** | Dermot Murphy | **Reviewer** | \<Reviewer Name\> |
-| **Approver** | \<Approver Name\> | **Related Process** | ACQ.4 |
+| **Document ID** | CSC-ACQ4-001 | **Version** | 1.0 |
+| **Project** | CStyleCheck | **Date** | 2026-04-12 |
+| **Status** | Released | **Classification** | Internal |
+| **Author** | Claude | **Reviewer** | Dermot Murphy |
+| **Approver** | Dermot Murphy | **Related Process** | ACQ.4 |
 
 ---
 
@@ -20,15 +20,15 @@
 
 | Version | Date | Author | Description of Change |
 |---|---|---|---|
-| 1.0 | 2026-04-12 | Dermot Murphy | Initial release |
+| 1.0 | 2026-04-12 | Claude | Initial release |
 
 ---
 
 ## 3. Purpose & Scope
 
-This Supplier Monitoring Plan defines how CNameCheck monitors and manages its external suppliers of components, tools, and services. It satisfies **Automotive SPICE® PAM v4.0, ACQ.4 — Supplier Monitoring**.
+This Supplier Monitoring Plan defines how CStyleCheck monitors and manages its external suppliers of components, tools, and services. It satisfies **Automotive SPICE® PAM v4.0, ACQ.4 — Supplier Monitoring**.
 
-CNameCheck is a Python-only tool with minimal external dependencies. Its suppliers are limited to:
+CStyleCheck is a Python-only tool with minimal external dependencies. Its suppliers are limited to:
 
 1. **PyPI / PyYAML** — the single runtime dependency
 2. **GitHub** — version control, CI/CD, container registry, and release infrastructure
@@ -42,10 +42,10 @@ There are no contracted Tier-1 software suppliers or subcontractors.
 
 | Document ID | Title | Version |
 |---|---|---|
-| CNC-MAN3-001 | Project Management Plan | 1.0 |
-| CNC-MAN5-001 | Risk Management Plan | 1.0 |
-| CNC-SUP8-001 | Configuration Management Plan | 1.1 |
-| CNC-SUP9-001 | Problem Resolution Management Plan | 1.0 |
+| CSC-MAN3-001 | Project Management Plan | 1.0 |
+| CSC-MAN5-001 | Risk Management Plan | 1.0 |
+| CSC-SUP8-001 | Configuration Management Plan | 1.1 |
+| CSC-SUP9-001 | Problem Resolution Management Plan | 1.0 |
 
 ---
 
@@ -67,9 +67,9 @@ There are no contracted Tier-1 software suppliers or subcontractors.
 
 | Activity | Method | Frequency | Owner | Evidence |
 |---|---|---|---|---|
-| Security advisory monitoring | Check PyPI security advisories and GitHub advisory database for `pyyaml` | Monthly | Dermot Murphy | Advisory review note in GitHub Issue (if action needed) |
-| Version range review | Assess whether `pyyaml>=6.0,<7.0` remains appropriate; evaluate new major versions | Per PyYAML major release | Dermot Murphy | `pyproject.toml` version constraint update CR if required |
-| Availability check | Verify `pip install` succeeds in CI | Per CI run | GitHub Actions | `cnamecheck_tests.yml` — install step |
+| Security advisory monitoring | Check PyPI security advisories and GitHub advisory database for `pyyaml` | Monthly | Claude | Advisory review note in GitHub Issue (if action needed) |
+| Version range review | Assess whether `pyyaml>=6.0,<7.0` remains appropriate; evaluate new major versions | Per PyYAML major release | Claude | `pyproject.toml` version constraint update CR if required |
+| Availability check | Verify `pip install` succeeds in CI | Per CI run | GitHub Actions | `cstylecheck_tests.yml` — install step |
 
 **Acceptance criteria for PyYAML:**
 - `pip install pyyaml>=6.0,<7.0` succeeds without error in all CI environments
@@ -80,10 +80,10 @@ There are no contracted Tier-1 software suppliers or subcontractors.
 
 | Activity | Method | Frequency | Owner | Evidence |
 |---|---|---|---|---|
-| CI workflow availability | Monitor `cnamecheck_tests.yml`, `naming_convention.yml`, `docker_publish.yml` job completion | Per commit | GitHub Actions status | CI badge on README; Actions run log |
+| CI workflow availability | Monitor `cstylecheck_tests.yml`, `rules.yml`, `docker_publish.yml` job completion | Per commit | GitHub Actions status | CI badge on README; Actions run log |
 | GHCR availability | Verify Docker images pullable after each push | Per `docker_publish.yml` run | GitHub Actions | `docker manifest inspect` in publish job |
-| Actions runner version changes | Monitor GitHub changelog for breaking changes to `ubuntu-latest` runner | Monthly | Dermot Murphy | GitHub blog / changelog review |
-| API deprecation notices | Monitor GitHub Actions deprecation notices (e.g., deprecated action versions) | Monthly | Dermot Murphy | GitHub announcement emails |
+| Actions runner version changes | Monitor GitHub changelog for breaking changes to `ubuntu-latest` runner | Monthly | Claude | GitHub blog / changelog review |
+| API deprecation notices | Monitor GitHub Actions deprecation notices (e.g., deprecated action versions) | Monthly | Claude | GitHub announcement emails |
 
 **Actions versions pinned:**
 - `actions/checkout@v6`
@@ -99,19 +99,19 @@ There are no contracted Tier-1 software suppliers or subcontractors.
 | Activity | Method | Frequency | Owner | Evidence |
 |---|---|---|---|---|
 | Push availability | `docker_publish.yml` pushes to Docker Hub on release tags | Per release | GitHub Actions | `docker_publish.yml` job log |
-| Image pullability | Verify published image pullable via `docker pull` | Post-release | Dermot Murphy | Manual verification; GitHub Release checklist |
+| Image pullability | Verify published image pullable via `docker pull` | Post-release | Claude | Manual verification; GitHub Release checklist |
 
 **Acceptance criteria for Docker Hub:**
 - Image push succeeds without error in `docker_publish.yml`
-- Published image responds correctly to `docker run cnamecheck:latest --help`
+- Published image responds correctly to `docker run cstylecheck:latest --help`
 
 ### 5.4 Python Software Foundation (SUP-04)
 
 | Activity | Method | Frequency | Owner | Evidence |
 |---|---|---|---|---|
-| Version support monitoring | Track CPython release schedule for EOL of 3.10, 3.11, 3.12 | Annually | Dermot Murphy | Python EOL schedule (`devguide.python.org`) |
-| New minor version evaluation | Evaluate adding new Python minor version to CI matrix | Per new Python minor release | Dermot Murphy | CR raised if new version added to matrix |
-| Compatibility testing | `cnamecheck_tests.yml` matrix tests all supported versions | Per commit | GitHub Actions | CI matrix result |
+| Version support monitoring | Track CPython release schedule for EOL of 3.10, 3.11, 3.12 | Annually | Claude | Python EOL schedule (`devguide.python.org`) |
+| New minor version evaluation | Evaluate adding new Python minor version to CI matrix | Per new Python minor release | Claude | CR raised if new version added to matrix |
+| Compatibility testing | `cstylecheck_tests.yml` matrix tests all supported versions | Per commit | GitHub Actions | CI matrix result |
 
 **Current Python version policy:** Support the three most recent minor releases. When Python 3.13 is added, Python 3.10 is dropped (raise CR).
 
@@ -123,9 +123,9 @@ There are no contracted Tier-1 software suppliers or subcontractors.
 
 | Activity | Method | Frequency | Owner | Evidence |
 |---|---|---|---|---|
-| Base image security scan | Review Docker Scout / Docker Hub security advisories for `python:3.12-slim` | Monthly | Dermot Murphy | Advisory review note |
+| Base image security scan | Review Docker Scout / Docker Hub security advisories for `python:3.12-slim` | Monthly | Claude | Advisory review note |
 | Image digest verification | Docker digest recorded in `docker_publish.yml` build log | Per build | GitHub Actions | Actions run log |
-| Base image update | Bump `ARG PYTHON_VERSION` or rebuild to get updated OS packages | Per security advisory | Dermot Murphy | CR raised; new Docker image pushed |
+| Base image update | Bump `ARG PYTHON_VERSION` or rebuild to get updated OS packages | Per security advisory | Claude | CR raised; new Docker image pushed |
 
 **Acceptance criteria for base image:**
 - No critical CVEs unpatched in the deployed `python:3.12-slim` layer
@@ -137,8 +137,8 @@ There are no contracted Tier-1 software suppliers or subcontractors.
 
 | Interface | From | To | Data Exchanged | Protocol |
 |---|---|---|---|---|
-| ACQ-IF-01 | `cnamecheck.py` | PyYAML (SUP-01) | YAML config file content | Python `import yaml; yaml.safe_load()` |
-| ACQ-IF-02 | `cnamecheck_tests.yml` | GitHub Actions (SUP-02) | Source code; test results; coverage report | GitHub Actions event-driven |
+| ACQ-IF-01 | `cstylecheck.py` | PyYAML (SUP-01) | YAML config file content | Python `import yaml; yaml.safe_load()` |
+| ACQ-IF-02 | `cstylecheck_tests.yml` | GitHub Actions (SUP-02) | Source code; test results; coverage report | GitHub Actions event-driven |
 | ACQ-IF-03 | `docker_publish.yml` | GHCR (SUP-02) | Docker image layers | Docker push; OCI registry API |
 | ACQ-IF-04 | `docker_publish.yml` | Docker Hub (SUP-03) | Docker image layers | Docker push; Docker Registry API |
 | ACQ-IF-05 | Dockerfile | `python:3.12-slim` (SUP-05) | Base OS + Python runtime | Docker `FROM` directive |
@@ -165,12 +165,12 @@ All non-conformances are recorded as GitHub Issues (label: `supplier-issue`) and
 
 | Role | Name | Signature / Electronic Approval | Date |
 |---|---|---|---|
-| Author | Dermot Murphy | | 2026-04-12 |
-| Technical Reviewer | \<Name\> | | |
-| Quality Assurance | \<Name\> | | |
-| Approver | \<Name\> | | |
+| Author | Claude | Approved | 2026-04-15 |
+| Technical Reviewer | Dermot Murphy | Approved | 2026-04-15 |
+| Quality Assurance | Dermot Murphy | Approved | 2026-04-15 |
+| Approver | Dermot Murphy | Approved | 2026-04-15 |
 
-> **⚠️ Important:** This plan must be reviewed whenever a new external dependency is added or an existing supplier relationship materially changes. All supplier non-conformances must be logged as GitHub Issues and resolved before the affected release baseline is created.
+> **Note:** This document is under configuration management (SUP.8). Post-approval changes require a change request (SUP.10) and a new document version.
 
 ---
 

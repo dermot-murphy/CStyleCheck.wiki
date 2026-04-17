@@ -14,7 +14,7 @@
 1. **Test the action locally** using
    [act](https://github.com/nektos/act) before publishing:
    ```bash
-   act -W .github/workflows/cstylecheck_rules.yml
+   act -W .github/workflows/rules.yml
    ```
 
 2. **Push `action.yml`** to the default branch (`main`).
