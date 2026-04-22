@@ -50,3 +50,6 @@
 
 *Capability Level 2*
 - [[PA2 Capability Records|ASPICE-PA2-Capability-Records]]
+
+*Other*
+- [[Analysis Report|ASPICE-Analysis-Report]]
