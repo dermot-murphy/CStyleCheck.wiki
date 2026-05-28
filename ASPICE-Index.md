@@ -2,7 +2,7 @@
 
 **CStyleCheck v1.0.0** | Automotive SPICE PAM v4.0 | Capability Level 2
 
-*Auto-generated from docs/aspice/ on 2026-05-28 11:14 UTC.*
+*Auto-generated from docs/aspice/ on 2026-05-28 13:03 UTC.*
 
 ---
 
@@ -43,6 +43,7 @@
 
 - [[Analysis Report|ASPICE-Analysis-Report]]
 - [[DEV001 AI Authorship Deviation|ASPICE-DEV001-AI-Authorship-Deviation]]
+- [[SVD Software Version Description|ASPICE-SVD-Software-Version-Description]]
 
 ---
 
@@ -60,6 +61,7 @@
 | CSC-SUP1-001 | SUP.1 | [[SUP1 Quality Assurance Plan|ASPICE-SUP1-Quality-Assurance-Plan]] |
 | CSC-SUP8-001 | SUP.8 | [[SUP8 CM Plan|ASPICE-SUP8-CM-Plan]] |
 | CSC-SUP9-001 | SUP.9 | [[SUP9 Problem Resolution Plan|ASPICE-SUP9-Problem-Resolution-Plan]] |
+| CSC-SVD-001 | SUP.8 | [[SVD Software Version Description|ASPICE-SVD-Software-Version-Description]] |
 | CSC-SWE1-001 | SWE.1 | [[SWE1 SW Requirements|ASPICE-SWE1-SW-Requirements]] |
 | CSC-SWE2-001 | SWE.2 | [[SWE2 SW Architecture|ASPICE-SWE2-SW-Architecture]] |
 | CSC-SWE3-001 | SWE.3 | [[SWE3 Detailed Design|ASPICE-SWE3-Detailed-Design]] |
