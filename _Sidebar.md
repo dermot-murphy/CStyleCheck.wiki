@@ -53,3 +53,4 @@
 
 *Other*
 - [[Analysis Report|ASPICE-Analysis-Report]]
+- [[DEV001 AI Authorship Deviation|ASPICE-DEV001-AI-Authorship-Deviation]]
