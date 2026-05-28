@@ -2,7 +2,7 @@
 
 **CStyleCheck v1.0.0** | Automotive SPICE PAM v4.0 | Capability Level 2
 
-*Auto-generated from docs/aspice/ on 2026-05-28 13:03 UTC.*
+*Auto-generated from docs/aspice/ on 2026-05-28 14:17 UTC.*
 
 ---
 
@@ -43,6 +43,7 @@
 
 - [[Analysis Report|ASPICE-Analysis-Report]]
 - [[DEV001 AI Authorship Deviation|ASPICE-DEV001-AI-Authorship-Deviation]]
+- [[DEV002 Independent Review Deviation|ASPICE-DEV002-Independent-Review-Deviation]]
 - [[SVD Software Version Description|ASPICE-SVD-Software-Version-Description]]
 
 ---
@@ -54,6 +55,7 @@
 | CSC-ACQ4-001 | ACQ.4 | [[ACQ4 Supplier Monitoring Plan|ASPICE-ACQ4-Supplier-Monitoring-Plan]] |
 |  |  | [[Analysis Report|ASPICE-Analysis-Report]] |
 | CSC-DEV-001 | PA 2.1, GP 2.1.6 | [[DEV001 AI Authorship Deviation|ASPICE-DEV001-AI-Authorship-Deviation]] |
+| CSC-DEV-002 | PA 2.2, GP 2.2.3 | [[DEV002 Independent Review Deviation|ASPICE-DEV002-Independent-Review-Deviation]] |
 | CSC-MAN3-001 | MAN.3 | [[MAN3 Project Management Plan|ASPICE-MAN3-Project-Management-Plan]] |
 | CSC-MAN5-001 | MAN.5 | [[MAN5 Risk Management Plan|ASPICE-MAN5-Risk-Management-Plan]] |
 | CSC-PA2-001 | PA 2.1, PA 2.2 | [[PA2 Capability Records|ASPICE-PA2-Capability-Records]] |

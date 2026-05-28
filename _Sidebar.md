@@ -54,4 +54,5 @@
 *Other*
 - [[Analysis Report|ASPICE-Analysis-Report]]
 - [[DEV001 AI Authorship Deviation|ASPICE-DEV001-AI-Authorship-Deviation]]
+- [[DEV002 Independent Review Deviation|ASPICE-DEV002-Independent-Review-Deviation]]
 - [[SVD Software Version Description|ASPICE-SVD-Software-Version-Description]]
