@@ -9,7 +9,7 @@
 - [[Structured output|Structured-output]]
 - [[Baseline suppression|Baseline-suppression]]
 - [[New in this release|New-in-this-release]]
-- [[Rule IDs (50 total)|Rule-IDs-50-total]]
+- [[Rule IDs (53 total)|Rule-IDs-53-total]]
 - [[Dictionary files|Dictionary-files]]
 - [[pre-commit|Pre-commit]]
 - [[Docker|Docker]]

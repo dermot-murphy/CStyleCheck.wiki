@@ -1,8 +1,8 @@
 # ASPICE CL2 Documentation
 
-**CStyleCheck v1.0.0** | Automotive SPICE PAM v4.0 | Capability Level 2
+**CStyleCheck v1.2.0** | Automotive SPICE PAM v4.0 | Capability Level 2
 
-*Auto-generated from docs/aspice/ on 2026-05-29 06:17 UTC.*
+*Auto-generated from docs/aspice/ on 2026-05-29 08:05 UTC.*
 
 ---
 

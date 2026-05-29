@@ -1,5 +1,33 @@
 ## New in this release
 
+### New in v1.2.0 (2026-05-29)
+
+#### Package refactor
+
+The monolithic `cstylecheck.py` (~3 200 lines) has been split into a proper Python package
+(`src/cstylecheck/`) with 10 focused sub-modules. The CLI entry point `cstylecheck` and all
+existing command-line flags are fully backward-compatible — nothing changes for users.
+
+#### Three new lint rules
+
+- **`misc.comment_ratio`** — enforces a minimum ratio of comment lines to total lines.
+  Configure `min_ratio` (default `0.1`) and `severity` in `rules.yml`.
+- **`misc.whitespace_ratio`** — enforces a maximum blank-line density gate.
+  Configure `max_ratio` (default `0.3`) to reject overly padded files.
+- **`misc.declared_not_defined`** — cross-file check: flags functions declared in a `.h`
+  that are never defined in any `.c` file passed in the same invocation.
+
+#### Test suite: 839 tests across 30 modules
+
+290 tests added since v1.1.0. New modules cover the 3 new rules, MISRA rule coverage, parameter
+prefixes, per-file exclusions, GitHub annotations, case-pattern helpers, and thread-safe globals.
+
+#### Coverage gate: 85% combined (statement + branch)
+
+Subprocess coverage now captures the CLI entry point in CI; `--cov-fail-under=85` enforced.
+
+---
+
 ### New in v1.1.0 (2026-05-28)
 
 #### CI quality gates
@@ -165,4 +193,4 @@ Rule ID: `misc.eof_comment` · Default severity: `warning`
 
 ---
 
-*[[Home]]* | *[[< Baseline suppression|Baseline-suppression]]* | *[[Rule IDs (50 total) >|Rule-IDs-50-total]]*
+*[[Home]]* | *[[< Baseline suppression|Baseline-suppression]]* | *[[Rule IDs (53 total) >|Rule-IDs-53-total]]*
