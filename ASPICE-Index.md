@@ -2,7 +2,7 @@
 
 **CStyleCheck v1.0.0** | Automotive SPICE PAM v4.0 | Capability Level 2
 
-*Auto-generated from docs/aspice/ on 2026-05-28 14:17 UTC.*
+*Auto-generated from docs/aspice/ on 2026-05-29 06:17 UTC.*
 
 ---
 
