@@ -55,8 +55,22 @@ annotations without a custom action parsing step:
     sarif_file: results.sarif
 ```
 
----
+### HTML (`--output-format html`)
+
+Self-contained HTML report with inline CSS — no external dependencies.  Suitable for
+archiving as a build artefact or opening directly in a browser.
+
+```bash
+python src/cstylecheck.py --output-format html --include "source/**" \
+    --log report.html
+```
+
+The report includes summary cards (errors, warnings, info, total, files checked) and
+per-file violation tables.  When `--log FILE` is provided the HTML is written to that
+file; without `--log` it is written to stdout.
 
 ---
 
-*[[Home]]* | *[[< All options|All-options]]* | *[[Baseline suppression >|Baseline-suppression]]*
+---
+
+*[[Home]]* | *[[< All options|All-options]]* | *[[Inline suppression comments >|Inline-suppression-comments]]*
