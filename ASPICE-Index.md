@@ -2,7 +2,7 @@
 
 **CStyleCheck v1.2.0** | Automotive SPICE PAM v4.0 | Capability Level 2
 
-*Auto-generated from docs/aspice/ on 2026-06-05 05:53 UTC.*
+*Auto-generated from docs/aspice/ on 2026-06-06 15:38 UTC.*
 
 ---
 
@@ -46,6 +46,7 @@
 - [[DEV002 Independent Review Deviation|ASPICE-DEV002-Independent-Review-Deviation]]
 - [[Review Record v1.2|ASPICE-Review-Record-v1.2]]
 - [[Review Template|ASPICE-Review-Template]]
+- [[STD 001 Industry Standards Comparison|ASPICE-STD-001-Industry-Standards-Comparison]]
 - [[SVD Software Version Description|ASPICE-SVD-Software-Version-Description]]
 
 ---
@@ -63,6 +64,7 @@
 | CSC-PA2-001 | PA 2.1, PA 2.2 | [[PA2 Capability Records|ASPICE-PA2-Capability-Records]] |
 |  |  | [[Review Record v1.2|ASPICE-Review-Record-v1.2]] |
 |  |  | [[Review Template|ASPICE-Review-Template]] |
+| CSC-STD-001 | SUP.1 | [[STD 001 Industry Standards Comparison|ASPICE-STD-001-Industry-Standards-Comparison]] |
 | CSC-SUP10-001 | SUP.10 | [[SUP10 Change Request Plan|ASPICE-SUP10-Change-Request-Plan]] |
 | CSC-SUP1-001 | SUP.1 | [[SUP1 Quality Assurance Plan|ASPICE-SUP1-Quality-Assurance-Plan]] |
 | CSC-SUP8-001 | SUP.8 | [[SUP8 CM Plan|ASPICE-SUP8-CM-Plan]] |

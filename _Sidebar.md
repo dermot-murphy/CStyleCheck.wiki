@@ -61,4 +61,5 @@
 - [[DEV002 Independent Review Deviation|ASPICE-DEV002-Independent-Review-Deviation]]
 - [[Review Record v1.2|ASPICE-Review-Record-v1.2]]
 - [[Review Template|ASPICE-Review-Template]]
+- [[STD 001 Industry Standards Comparison|ASPICE-STD-001-Industry-Standards-Comparison]]
 - [[SVD Software Version Description|ASPICE-SVD-Software-Version-Description]]
