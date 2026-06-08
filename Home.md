@@ -30,7 +30,7 @@ documentation for all 64 rules with YAML configuration and annotated C examples.
 - [[Per-directory config (`--per-dir-config`)|Per-directory-config---per-dir-config]]
 - [[Baseline suppression|Baseline-suppression]]
 - [[New in this release|New-in-this-release]]
-- [[Rule IDs (53 total)|Rule-IDs-53-total]]
+- [[Rule IDs (64 total)|Rule-IDs-64-total]]
 - [[Dictionary files|Dictionary-files]]
 - [[pre-commit|Pre-commit]]
 - [[Docker|Docker]]
