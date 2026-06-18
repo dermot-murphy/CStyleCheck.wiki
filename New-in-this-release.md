@@ -5,7 +5,7 @@
 #### Package refactor
 
 The monolithic `cstylecheck.py` (~3 200 lines) has been split into a proper Python package
-(`src/cstylecheck/`) with 10 focused sub-modules. The CLI entry point `cstylecheck` and all
+(`src/cstylecheck/`) with 12 focused sub-modules. The CLI entry point `cstylecheck` and all
 existing command-line flags are fully backward-compatible — nothing changes for users.
 
 #### Three new lint rules
@@ -25,6 +25,21 @@ prefixes, per-file exclusions, GitHub annotations, case-pattern helpers, and thr
 #### Coverage gate: 85% combined (statement + branch)
 
 Subprocess coverage now captures the CLI entry point in CI; `--cov-fail-under=85` enforced.
+
+### New in v1.3.0 (2026-06-05)
+
+- **Inline suppression comments** — `// cstylecheck: disable=rule.id` (same-line),
+  `disable-next-line=`, and paired `disable=`/`enable=` block directives.
+- **Auto-fix mode** (`--fix`, `--dry-run`, `--safe-only`) — applies safe mechanical fixes
+  such as `misc.unsigned_suffix` and `misc.lowercase_l_suffix` in place.
+- **Config wizard and presets** (`--init`, `--preset barr-c|minimal|misra`) — interactive
+  `.cstylecheck.yml` generation, or a pre-built preset written non-interactively.
+- **Per-directory config** (`--per-dir-config`) — deep-merges the nearest `.cstylecheck.yml`
+  found walking up from each source file, honouring `root: true`.
+- **HTML report output** (`--output-format html`) — self-contained report with summary
+  cards and per-file violation tables.
+
+#### Test suite: 1152 tests across 49 modules
 
 ---
 
