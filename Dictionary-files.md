@@ -13,4 +13,4 @@ concatenate: `cat src/c_keywords.txt extra.txt > combined.txt`
 
 ---
 
-*[[Home]]* | *[[< Rule IDs (64 total)|Rule-IDs-64-total]]* | *[[pre-commit >|Pre-commit]]*
+*[[Home]]* | *[[< Rule IDs (64 total)|Rule-IDs]]* | *[[pre-commit >|Pre-commit]]*

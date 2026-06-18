@@ -12,7 +12,7 @@ Contributions are very welcome.
 ![Logo](https://raw.githubusercontent.com/dermot-murphy/CStyleCheck/main/logo/cstylecheck.jpg)
 Embedded C Style Compliance Checker for GitHub Actions / pre-commit hooks.
 Implements **Barr-C:2018** and MISRA-C complementary rules across **64 rule IDs**.
-📖 **[Rules and Configuration Reference](Rules-and-Configuration.md)** — full
+📖 **[[Rules and Configuration Reference|Rules-and-Configuration]]** — full
 documentation for all 64 rules with YAML configuration and annotated C examples.
 
 ---
@@ -25,12 +25,12 @@ documentation for all 64 rules with YAML configuration and annotated C examples.
 - [[All options|All-options]]
 - [[Structured output|Structured-output]]
 - [[Inline suppression comments|Inline-suppression-comments]]
-- [[Auto-fix mode (`--fix`)|Auto-fix-mode---fix]]
-- [[Config wizard (`--init` / `--preset`)|Config-wizard---init---preset]]
-- [[Per-directory config (`--per-dir-config`)|Per-directory-config---per-dir-config]]
+- [[Auto-fix mode|Auto-fix-mode]]
+- [[Config wizard|Config-wizard]]
+- [[Per-directory config|Per-directory-config]]
 - [[Baseline suppression|Baseline-suppression]]
 - [[New in this release|New-in-this-release]]
-- [[Rule IDs (64 total)|Rule-IDs-64-total]]
+- [[Rule IDs (64 total)|Rule-IDs]]
 - [[Dictionary files|Dictionary-files]]
 - [[pre-commit|Pre-commit]]
 - [[Docker|Docker]]

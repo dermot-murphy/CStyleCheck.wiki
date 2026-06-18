@@ -2,18 +2,19 @@
 
 **User Guide**
 
+- [[Rules and Configuration Reference|Rules-and-Configuration]]
 - [[Repository layout|Repository-layout]]
 - [[Quick start|Quick-start]]
 - [[Running the tests|Running-the-tests]]
 - [[All options|All-options]]
 - [[Structured output|Structured-output]]
 - [[Inline suppression comments|Inline-suppression-comments]]
-- [[Auto-fix mode (`--fix`)|Auto-fix-mode---fix]]
-- [[Config wizard (`--init` / `--preset`)|Config-wizard---init---preset]]
-- [[Per-directory config (`--per-dir-config`)|Per-directory-config---per-dir-config]]
+- [[Auto-fix mode|Auto-fix-mode]]
+- [[Config wizard|Config-wizard]]
+- [[Per-directory config|Per-directory-config]]
 - [[Baseline suppression|Baseline-suppression]]
 - [[New in this release|New-in-this-release]]
-- [[Rule IDs (64 total)|Rule-IDs-64-total]]
+- [[Rule IDs (64 total)|Rule-IDs]]
 - [[Dictionary files|Dictionary-files]]
 - [[pre-commit|Pre-commit]]
 - [[Docker|Docker]]

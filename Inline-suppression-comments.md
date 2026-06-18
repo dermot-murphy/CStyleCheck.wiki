@@ -49,4 +49,4 @@ uint32_t val = 100;  // cstylecheck: disable=misc.unsigned_suffix,misc.magic_num
 
 ---
 
-*[[Home]]* | *[[< Structured output|Structured-output]]* | *[[Auto-fix mode (`--fix`) >|Auto-fix-mode---fix]]*
+*[[Home]]* | *[[< Structured output|Structured-output]]* | *[[Auto-fix mode >|Auto-fix-mode]]*

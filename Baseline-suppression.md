@@ -20,4 +20,4 @@ suppressed rule, delete its entries from the baseline and commit.
 
 ---
 
-*[[Home]]* | *[[< Per-directory config (`--per-dir-config`)|Per-directory-config---per-dir-config]]* | *[[New in this release >|New-in-this-release]]*
+*[[Home]]* | *[[< Per-directory config|Per-directory-config]]* | *[[New in this release >|New-in-this-release]]*
