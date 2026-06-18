@@ -43,6 +43,37 @@ Subprocess coverage now captures the CLI entry point in CI; `--cov-fail-under=85
 
 ---
 
+### New in v1.4.0 (2026-06-18)
+
+- **`macro.trailing_semicolon`** — flags `#define` macros whose expansion ends with a
+  semicolon, preventing double-semicolon and dangling-else bugs at the call site.
+- **`macro.multistatement_wrapper`** — enforces that function-like macros containing
+  multiple statements are wrapped in `do { ... } while (0)`.
+- **`misc.function_length`** — configurable maximum function body line count, with
+  `count_comments: false` to exclude blank and comment-only lines.
+- **`misc.function_doc_header`** — requires a Doxygen-style `@brief`/`@param`/`@return`
+  block comment before each non-static function definition (disabled by default).
+- **`misc.assert_density`** — enforces a minimum number of `assert()` calls per qualifying
+  function, with per-function exemption via regex patterns (disabled by default).
+- **`misc.null_statement_comment`** — requires a comment whenever a null statement is used.
+- **`misc.declaration_spacing`** — enforces a blank line between variable declarations and
+  the first executable statement in a function body (disabled by default).
+- **`misc.file_length`** — configurable maximum total lines per source file.
+- **`misc.reserved_header_name`** — flags source files and `#include "..."` directives that
+  shadow a standard C or POSIX library header name.
+- **`naming.identifier_length`** — uniform minimum/maximum identifier-length check across
+  all identifier categories (disabled by default).
+- **`naming.no_single_char_identifiers`** — flags single-character variable names outside a
+  configurable exempt list (disabled by default).
+
+11 new rules, bringing the total to **75 rule IDs**. 102 new tests added (1152 total).
+
+Bug fixes: parameter/pointer naming-prefix false positives (#245, #246), a
+catastrophic-backtracking regex hang in `misc.null_statement_comment` (#248, #249), and
+broken GitHub Wiki links (#251).
+
+---
+
 ### New in v1.1.0 (2026-05-28)
 
 #### CI quality gates
