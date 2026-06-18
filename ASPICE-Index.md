@@ -2,7 +2,7 @@
 
 **CStyleCheck v1.2.0** | Automotive SPICE PAM v4.0 | Capability Level 2
 
-*Auto-generated from docs/aspice/ on 2026-06-18 10:55 UTC.*
+*Auto-generated from docs/aspice/ on 2026-06-18 13:27 UTC.*
 
 ---
 
@@ -29,21 +29,36 @@
 
 ## Support Processes (SUP)
 
-- [[ACQ4 Supplier Monitoring Plan|ASPICE-ACQ4-Supplier-Monitoring-Plan]]
 - [[SUP10 Change Request Plan|ASPICE-SUP10-Change-Request-Plan]]
 - [[SUP1 Quality Assurance Plan|ASPICE-SUP1-Quality-Assurance-Plan]]
 - [[SUP8 CM Plan|ASPICE-SUP8-CM-Plan]]
 - [[SUP9 Problem Resolution Plan|ASPICE-SUP9-Problem-Resolution-Plan]]
 
+## Acquisition (ACQ)
+
+- [[ACQ4 Supplier Monitoring Plan|ASPICE-ACQ4-Supplier-Monitoring-Plan]]
+
 ## Capability Level 2 (PA 2.1 / PA 2.2)
 
 - [[PA2 Capability Records|ASPICE-PA2-Capability-Records]]
 
+## Deviations (DEV)
+
+- [[DEV001 AI Authorship Deviation|ASPICE-DEV001-AI-Authorship-Deviation]]
+- [[DEV002 Independent Review Deviation|ASPICE-DEV002-Independent-Review-Deviation]]
+
+## Internal Audits (AUD)
+
+- [[ASPICE Internal Audit 2026-05-28|ASPICE-Internal-Audit-2026-05-28]]
+- [[ASPICE Internal Audit 2026-05-29|ASPICE-Internal-Audit-2026-05-29]]
+- [[ASPICE Internal Audit 2026-06-04|ASPICE-Internal-Audit-2026-06-04]]
+- [[ASPICE Internal Audit 2026-06-04b|ASPICE-Internal-Audit-2026-06-04b]]
+- [[ASPICE Internal Audit 2026-06-05|ASPICE-Internal-Audit-2026-06-05]]
+- [[ASPICE Internal Audit 2026-06-18|ASPICE-Internal-Audit-2026-06-18]]
+
 ## Other
 
 - [[Analysis Report|ASPICE-Analysis-Report]]
-- [[DEV001 AI Authorship Deviation|ASPICE-DEV001-AI-Authorship-Deviation]]
-- [[DEV002 Independent Review Deviation|ASPICE-DEV002-Independent-Review-Deviation]]
 - [[Review Record v1.2|ASPICE-Review-Record-v1.2]]
 - [[Review Template|ASPICE-Review-Template]]
 - [[STD 001 Industry Standards Comparison|ASPICE-STD-001-Industry-Standards-Comparison]]
@@ -80,6 +95,12 @@
 | CSC-SYS3-001 | SYS.3 | [[SYS3 System Architecture|ASPICE-SYS3-System-Architecture]] |
 | CSC-SYS4-001 | SYS.4 | [[SYS4 Integration Test Spec|ASPICE-SYS4-Integration-Test-Spec]] |
 | CSC-SYS5-001 | SYS.5 | [[SYS5 System Verification|ASPICE-SYS5-System-Verification]] |
+| CSC-AUD-001 | PA 2.1 (Process Performance Management) and PA 2.2 (Work Product Management) for all 17 assessed processes | [[ASPICE Internal Audit 2026-05-28|ASPICE-Internal-Audit-2026-05-28]] |
+| CSC-AUD-002 | PA 2.1 (Process Performance Management) and PA 2.2 (Work Product Management) for all 17 assessed processes | [[ASPICE Internal Audit 2026-05-29|ASPICE-Internal-Audit-2026-05-29]] |
+| CSC-AUD-003 | All ASPICE work products in `docs/aspice/` | [[ASPICE Internal Audit 2026-06-04|ASPICE-Internal-Audit-2026-06-04]] |
+| CSC-AUD-004 | All ASPICE work products in `docs/aspice/` | [[ASPICE Internal Audit 2026-06-04b|ASPICE-Internal-Audit-2026-06-04b]] |
+| CSC-AUD-005 | All ASPICE work products — post-release accuracy check for features #188–#193 | [[ASPICE Internal Audit 2026-06-05|ASPICE-Internal-Audit-2026-06-05]] |
+| CSC-AUD-007 | CL2 re-assessment of all 17 processes against the current `main` baseline; resolution check on `CSC-PA2-001` §6 staleness | [[ASPICE Internal Audit 2026-06-18|ASPICE-Internal-Audit-2026-06-18]] |
 
 ---
 
