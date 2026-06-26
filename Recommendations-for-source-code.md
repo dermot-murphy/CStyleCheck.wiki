@@ -5,35 +5,37 @@ results from CStyleCheck.
 
 ### Prefer `typedef` over `#define` for type aliases
 
-Object-like `#define`s are syntactically indistinguishable from constant
-definitions, so CStyleCheck checks them against the `constant.case` rule
-(upper-snake by default). A `_t`- or `_T`-suffixed macro will therefore be
-flagged even though it is logically a type alias, not a constant:
+The idiomatic way to define type aliases in C is with `typedef`:
 
 ```c
-/* Avoid — CStyleCheck cannot tell this #define introduces a type rather
- * than a constant value, so it is checked against constant.case (upper_snake)
- * and will be flagged: */
-#define api_nvm_error_t   uint8_t
-
-/* Prefer — typedef is unambiguous; it is checked against typedef.case and
- * typedef.suffix instead, and is the standard C99+ idiom for type aliasing: */
+/* Preferred — typedef is unambiguous; checked against typedef.case and
+ * typedef.suffix; the standard C99+ idiom for type aliasing: */
 typedef uint8_t api_nvm_error_t;
 ```
 
+When `typedefs.suffix.enabled: true` (the default), CStyleCheck automatically
+exempts object-like `#define` names ending with the configured suffix (e.g. `_t`)
+from the `constant.case` rule, so the following no longer produces a false positive:
+
+```c
+/* Also accepted when typedefs.suffix is enabled: */
+#define api_nvm_error_t   uint8_t
+```
+
 Reserve `#define`-based type aliasing for legacy/pre-C99 or assembler-shared
-headers where `typedef` is unavoidable. If you must use it, add an exemption
-pattern to suppress the false positive:
+headers where `typedef` is unavoidable. For custom suffixes configure:
 
 ```yaml
 # rules.yml
-constants:
-  exempt_patterns:
-    - '.*_t$'   # suppress constant.case for _t-suffixed #define type aliases
+typedefs:
+  suffix:
+    enabled: true
+    suffix: "_t"   # names ending with this suffix are exempt from constant.case
 ```
 
-See issue [#244](https://github.com/dermot-murphy/CStyleCheck/issues/244) for
-the original discussion.
+See issues [#244](https://github.com/dermot-murphy/CStyleCheck/issues/244) and
+[#272](https://github.com/dermot-murphy/CStyleCheck/issues/272) for the original
+discussion and the resolution.
 
 ---
 

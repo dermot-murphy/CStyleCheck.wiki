@@ -3,7 +3,7 @@
 ```
 .pre-commit-hooks.yml   # pre-commit hook definition (id: cstylecheck)
 pyproject.toml           # pip / pipx / pre-commit packaging metadata
-Rules-and-Configuration.md  # wiki: all 75 rules with config and examples
+Rules-and-Configuration.md  # wiki: all 72 rules with config and examples
 src/
     cstylecheck.py          # thin CLI shim (backward-compatible entry point)
     cstylecheck/            # checker package (12 sub-modules)
@@ -13,7 +13,7 @@ src/
         models.py           # Violation, CheckResult, shared constants
         preprocessor.py     # comment/string stripping, token extraction
         utils.py            # case matching, module name helpers
-        checker.py          # main Checker class — all 75 rule implementations
+        checker.py          # main Checker class — all 72 rule implementations
         sign_checker.py     # cross-file sign-compatibility and declared_not_defined
         baseline.py         # baseline load/write
         output.py           # text / JSON / SARIF / HTML formatters, Tee, summary
@@ -58,7 +58,7 @@ tests/
     test_comment_ratio.py   #  24 tests: misc.comment_ratio
     test_whitespace_ratio.py #  27 tests: misc.whitespace_ratio
     test_declared_not_defined.py # 39 tests: misc.declared_not_defined
-    test_misra_rules.py     #  52 tests: MISRA C rule coverage
+    test_misra_rules.py     #  64 tests: MISRA C rule coverage
     test_parameter_prefix.py #  42 tests: variable.parameter.*
     test_exclusions.py      #  28 tests: per-file exclusions
     test_github_annotations.py # 8 tests: GitHub Actions annotations

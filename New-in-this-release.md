@@ -39,7 +39,7 @@ Subprocess coverage now captures the CLI entry point in CI; `--cov-fail-under=85
 - **HTML report output** (`--output-format html`) — self-contained report with summary
   cards and per-file violation tables.
 
-#### Test suite: 1152 tests across 49 modules
+#### Test suite: 1152 tests across 49 modules (see v1.4.1 for current totals)
 
 ---
 
@@ -66,11 +66,32 @@ Subprocess coverage now captures the CLI entry point in CI; `--cov-fail-under=85
 - **`naming.no_single_char_identifiers`** — flags single-character variable names outside a
   configurable exempt list (disabled by default).
 
-11 new rules, bringing the total to **75 rule IDs**. 102 new tests added (1152 total).
+11 new rules, bringing the total to **71 rule IDs**. 102 new tests added (1152 total).
 
 Bug fixes: parameter/pointer naming-prefix false positives (#245, #246), a
 catastrophic-backtracking regex hang in `misc.null_statement_comment` (#248, #249), and
 broken GitHub Wiki links (#251).
+
+---
+
+### New in v1.4.1 (2026-06-26)
+
+- **`misc.non_ascii_source`** — flags source files containing characters outside the basic
+  ASCII character set (code points 0x00–0x7F excluding standard whitespace), implementing
+  MISRA C:2012/2023 Rule 4.1 (Required). Optional `exempt_string_literals: true` allows
+  non-ASCII bytes inside double-quoted string literals.
+- **Per-file breakdown in `--summary` output** — the summary footer now includes a
+  "Per-file breakdown" table showing the count of files with errors, files with warnings,
+  files with info, and clean files. The invariant `errors + warnings + info + clean == files checked` always holds.
+- **`constant.case` typedef-alias exemption** — `#define` names ending with the configured
+  `typedefs.suffix.suffix` (e.g. `_t`) are now exempt from `constant.case` when
+  `typedefs.suffix.enabled: true`. This eliminates the false positive on `typedef`-style
+  `#define` aliases such as `#define api_nvm_error_t uint8_t`.
+
+1 new rule + 2 features; **72 rule IDs** total. 25 new tests (1182 total).
+
+Bug fix: function-call misparsed as declaration/definition when return type and name
+had no whitespace separator (issue #273); function-call detection now requires separator.
 
 ---
 
