@@ -29,4 +29,4 @@ qualify, so the flag is a forward-compatibility guard.
 
 ---
 
-*[[Home]]* | *[[< Inline suppression comments|Inline-suppression-comments]]* | *[[Config wizard >|Config-wizard]]*
+*[[Home]]* | *[[< Recommendations for source code|Recommendations-for-source-code]]* | *[[Config wizard >|Config-wizard]]*

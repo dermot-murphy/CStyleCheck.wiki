@@ -2,7 +2,7 @@
 
 **CStyleCheck v1.2.0** | Automotive SPICE PAM v4.0 | Capability Level 2
 
-*Auto-generated from docs/aspice/ on 2026-06-18 18:47 UTC.*
+*Auto-generated from docs/aspice/ on 2026-06-26 10:54 UTC.*
 
 ---
 
@@ -60,6 +60,7 @@
 
 - [[Analysis Report|ASPICE-Analysis-Report]]
 - [[Review Record v1.2|ASPICE-Review-Record-v1.2]]
+- [[Review Record v1.4|ASPICE-Review-Record-v1.4]]
 - [[Review Template|ASPICE-Review-Template]]
 - [[STD 001 Industry Standards Comparison|ASPICE-STD-001-Industry-Standards-Comparison]]
 - [[SVD Software Version Description|ASPICE-SVD-Software-Version-Description]]
@@ -78,6 +79,7 @@
 | CSC-MAN5-001 | MAN.5 | [[MAN5 Risk Management Plan|ASPICE-MAN5-Risk-Management-Plan]] |
 | CSC-PA2-001 | PA 2.1, PA 2.2 | [[PA2 Capability Records|ASPICE-PA2-Capability-Records]] |
 |  |  | [[Review Record v1.2|ASPICE-Review-Record-v1.2]] |
+|  |  | [[Review Record v1.4|ASPICE-Review-Record-v1.4]] |
 |  |  | [[Review Template|ASPICE-Review-Template]] |
 | CSC-STD-001 | SUP.1 | [[STD 001 Industry Standards Comparison|ASPICE-STD-001-Industry-Standards-Comparison]] |
 | CSC-SUP10-001 | SUP.10 | [[SUP10 Change Request Plan|ASPICE-SUP10-Change-Request-Plan]] |

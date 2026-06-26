@@ -29,6 +29,7 @@ Draft companion documents (pending rule population, not yet authoritative):
 - [[All options|All-options]]
 - [[Structured output|Structured-output]]
 - [[Inline suppression comments|Inline-suppression-comments]]
+- [[Recommendations for source code|Recommendations-for-source-code]]
 - [[Auto-fix mode|Auto-fix-mode]]
 - [[Config wizard|Config-wizard]]
 - [[Per-directory config|Per-directory-config]]

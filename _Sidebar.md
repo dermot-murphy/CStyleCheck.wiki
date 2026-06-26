@@ -9,6 +9,7 @@
 - [[All options|All-options]]
 - [[Structured output|Structured-output]]
 - [[Inline suppression comments|Inline-suppression-comments]]
+- [[Recommendations for source code|Recommendations-for-source-code]]
 - [[Auto-fix mode|Auto-fix-mode]]
 - [[Config wizard|Config-wizard]]
 - [[Per-directory config|Per-directory-config]]
@@ -73,6 +74,7 @@
 *Other*
 - [[Analysis Report|ASPICE-Analysis-Report]]
 - [[Review Record v1.2|ASPICE-Review-Record-v1.2]]
+- [[Review Record v1.4|ASPICE-Review-Record-v1.4]]
 - [[Review Template|ASPICE-Review-Template]]
 - [[STD 001 Industry Standards Comparison|ASPICE-STD-001-Industry-Standards-Comparison]]
 - [[SVD Software Version Description|ASPICE-SVD-Software-Version-Description]]
