@@ -260,4 +260,4 @@ Rule ID: `misc.eof_comment` · Default severity: `warning`
 
 ---
 
-*[[Home]]* | *[[< Baseline suppression|Baseline-suppression]]* | *[[Rule IDs (64 total) >|Rule-IDs]]*
+*[[Home]]* | *[[< Baseline suppression|Baseline-suppression]]* | *[[Rule IDs (72 total) >|Rule-IDs]]*

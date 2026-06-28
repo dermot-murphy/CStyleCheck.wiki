@@ -15,7 +15,7 @@
 - [[Per-directory config|Per-directory-config]]
 - [[Baseline suppression|Baseline-suppression]]
 - [[New in this release|New-in-this-release]]
-- [[Rule IDs (64 total)|Rule-IDs]]
+- [[Rule IDs (72 total)|Rule-IDs]]
 - [[Dictionary files|Dictionary-files]]
 - [[pre-commit|Pre-commit]]
 - [[Docker|Docker]]

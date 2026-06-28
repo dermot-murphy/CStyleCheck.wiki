@@ -1,4 +1,4 @@
-## Rule IDs (64 total)
+## Rule IDs (72 total)
 
 | Category | Rule IDs |
 |---|---|
