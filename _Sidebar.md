@@ -70,6 +70,7 @@
 - [[ASPICE Internal Audit 2026-06-04b|ASPICE-Internal-Audit-2026-06-04b]]
 - [[ASPICE Internal Audit 2026-06-05|ASPICE-Internal-Audit-2026-06-05]]
 - [[ASPICE Internal Audit 2026-06-18|ASPICE-Internal-Audit-2026-06-18]]
+- [[ASPICE Internal Audit 2026-06-28|ASPICE-Internal-Audit-2026-06-28]]
 
 *Other*
 - [[Analysis Report|ASPICE-Analysis-Report]]

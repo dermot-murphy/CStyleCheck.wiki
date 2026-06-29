@@ -1,8 +1,8 @@
 # ASPICE CL2 Documentation
 
-**CStyleCheck v1.2.0** | Automotive SPICE PAM v4.0 | Capability Level 2
+**CStyleCheck v1.5.0** | Automotive SPICE PAM v4.0 | Capability Level 2
 
-*Auto-generated from docs/aspice/ on 2026-06-28 13:59 UTC.*
+*Auto-generated from docs/aspice/ on 2026-06-29 08:48 UTC.*
 
 ---
 
@@ -55,6 +55,7 @@
 - [[ASPICE Internal Audit 2026-06-04b|ASPICE-Internal-Audit-2026-06-04b]]
 - [[ASPICE Internal Audit 2026-06-05|ASPICE-Internal-Audit-2026-06-05]]
 - [[ASPICE Internal Audit 2026-06-18|ASPICE-Internal-Audit-2026-06-18]]
+- [[ASPICE Internal Audit 2026-06-28|ASPICE-Internal-Audit-2026-06-28]]
 
 ## Other
 
@@ -103,6 +104,7 @@
 | CSC-AUD-004 | All ASPICE work products in `docs/aspice/` | [[ASPICE Internal Audit 2026-06-04b|ASPICE-Internal-Audit-2026-06-04b]] |
 | CSC-AUD-005 | All ASPICE work products — post-release accuracy check for features #188–#193 | [[ASPICE Internal Audit 2026-06-05|ASPICE-Internal-Audit-2026-06-05]] |
 | CSC-AUD-007 | CL2 re-assessment of all 17 processes against the current `main` baseline; resolution check on `CSC-PA2-001` §6 staleness | [[ASPICE Internal Audit 2026-06-18|ASPICE-Internal-Audit-2026-06-18]] |
+| CSC-AUD-008 | Full CL2 re-assessment of all 17 processes at the v1.5.1 baseline; verification that all v1.4.1 CL2 ratings are maintained and all improvements from v1.5.0/v1.5.1 development cycle are captured | [[ASPICE Internal Audit 2026-06-28|ASPICE-Internal-Audit-2026-06-28]] |
 
 ---
 
