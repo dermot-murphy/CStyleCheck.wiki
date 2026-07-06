@@ -11,9 +11,9 @@ The purpose of this project is three-fold:
 Contributions are very welcome.
 ![Logo](https://raw.githubusercontent.com/dermot-murphy/CStyleCheck/main/logo/cstylecheck.jpg)
 Embedded C Style Compliance Checker for GitHub Actions / pre-commit hooks.
-Implements **Barr-C:2018** and MISRA-C complementary rules across **72 rule IDs**.
+Implements **Barr-C:2018** and MISRA-C complementary rules across **73 rule IDs**.
 📖 **[[Rules and Configuration Reference|Rules-and-Configuration]]** — full
-documentation for all 72 rules with YAML configuration and annotated C examples.
+documentation for all 73 rules with YAML configuration and annotated C examples.
 Draft companion documents (pending rule population, not yet authoritative):
 [Embedded C Style Guide](embedded_c_style_guide.md) ·
 [Embedded C Coding Standard](embedded_c_coding_standard.md) ·
@@ -35,7 +35,7 @@ Draft companion documents (pending rule population, not yet authoritative):
 - [[Per-directory config|Per-directory-config]]
 - [[Baseline suppression|Baseline-suppression]]
 - [[New in this release|New-in-this-release]]
-- [[Rule IDs (72 total)|Rule-IDs]]
+- [[Rule IDs (73 total)|Rule-IDs]]
 - [[Dictionary files|Dictionary-files]]
 - [[pre-commit|Pre-commit]]
 - [[Docker|Docker]]

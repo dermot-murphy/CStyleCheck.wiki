@@ -95,6 +95,33 @@ had no whitespace separator (issue #273); function-call detection now requires s
 
 ---
 
+### New in v1.6.0 (2026-07-06)
+
+- **`misc.constant_comparison`** — flags `==`/`!=` comparisons where both operands are
+  compile-time constants (literals, `true`/`false`/`NULL`, ALL_CAPS identifiers).
+  Distinct from `misc.yoda_condition` (which fires when one side is a variable).
+- **`variable.pointer_prefix` auto-fix** — `--fix` now renames a non-prefixed pointer
+  parameter throughout the function scope (signature, body, Doxygen block) and patches
+  the matching `.h` declaration; non-safe (not applied by `--safe-only`).
+- **Startup banner** — `CStyleCheck <version> / (C) 2026 Dermot Murphy` printed to
+  `stderr` at startup; also written to the log file.
+- **Copyright in `--version`** — copyright notice appended after version string.
+- **Block-comment inline suppression** — `/* cstylecheck: disable=rule.id */` now
+  accepted alongside the existing `//` form.
+- **`prerelease_check.sh` / `check_my_project.bat`** — helper scripts for release
+  validation and project self-check.
+
+**Bug fixes:** `misc.unsigned_suffix` false positive on literals passed to signed
+parameters; function violations reported on wrong line (fn_start correction);
+`function.prefix` inline suppression missed function line; function-pointer typedef
+raised spurious `variable.parameter.p_prefix`; `misc.yoda_condition` false positives
+on array subscripts and constant-only comparisons; non-ASCII characters removed from
+all output; OS-native path separators used consistently throughout.
+
+1 new rule + 5 features; **73 rule IDs** total. 56 new tests (1279 total).
+
+---
+
 ### New in v1.1.0 (2026-05-28)
 
 #### CI quality gates
@@ -260,4 +287,4 @@ Rule ID: `misc.eof_comment` · Default severity: `warning`
 
 ---
 
-*[[Home]]* | *[[< Baseline suppression|Baseline-suppression]]* | *[[Rule IDs (72 total) >|Rule-IDs]]*
+*[[Home]]* | *[[< Baseline suppression|Baseline-suppression]]* | *[[Rule IDs (73 total) >|Rule-IDs]]*

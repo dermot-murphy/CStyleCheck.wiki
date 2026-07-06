@@ -3,7 +3,7 @@
 ```
 .pre-commit-hooks.yml   # pre-commit hook definition (id: cstylecheck)
 pyproject.toml           # pip / pipx / pre-commit packaging metadata
-Rules-and-Configuration.md  # wiki: all 72 rules with config and examples
+Rules-and-Configuration.md  # wiki: all 73 rules with config and examples
 src/
     cstylecheck.py          # thin CLI shim (backward-compatible entry point)
     cstylecheck/            # checker package (12 sub-modules)
@@ -13,7 +13,7 @@ src/
         models.py           # Violation, CheckResult, shared constants
         preprocessor.py     # comment/string stripping, token extraction
         utils.py            # case matching, module name helpers
-        checker.py          # main Checker class — all 72 rule implementations
+        checker.py          # main Checker class — all 73 rule implementations
         sign_checker.py     # cross-file sign-compatibility and declared_not_defined
         baseline.py         # baseline load/write
         output.py           # text / JSON / SARIF / HTML formatters, Tee, summary
@@ -36,11 +36,11 @@ tests/
     c_spell_dict.txt        # test-suite spell dictionary
     harness.py              # shared helpers: cfg_only / run / has / clean
     test_barr_c.py          #  42 tests: Barr-C rules
-    test_yoda_condition.py  #  37 tests: misc.yoda_condition
+    test_yoda_condition.py  #  46 tests: misc.yoda_condition
     test_reserved_name.py   #  40 tests: reserved_name
     test_dictionaries.py    #  32 tests: dict file loading and CLI flags
     test_misc_improvements.py #  77 tests: unsigned_suffix, loop vars, numerics
-    test_defines.py         #  22 tests: constant.* / macro.*
+    test_defines.py         #  30 tests: constant.* / macro.*
     test_variables.py       #  43 tests: all variable.* rules
     test_functions.py       #  14 tests: function.*
     test_typedefs.py        #   8 tests: typedef.*
@@ -59,14 +59,14 @@ tests/
     test_whitespace_ratio.py #  27 tests: misc.whitespace_ratio
     test_declared_not_defined.py # 39 tests: misc.declared_not_defined
     test_misra_rules.py     #  64 tests: MISRA C rule coverage
-    test_parameter_prefix.py #  47 tests: variable.parameter.*
-    test_print_summary.py   #   7 tests: --summary per-file breakdown
+    test_parameter_prefix.py #  51 tests: variable.parameter.*
+    test_print_summary.py   #  11 tests: --summary per-file breakdown
     test_exclusions.py      #  28 tests: per-file exclusions
-    test_github_annotations.py # 8 tests: GitHub Actions annotations
+    test_github_annotations.py #  8 tests: GitHub Actions annotations
     test_case_patterns.py   #   6 tests: case pattern helpers
     test_thread_safe_globals.py # 4 tests: thread-safety of globals
     test_workflow_config.py #  16 tests: CI workflow regression tests
-    test_inline_suppression.py # 15 tests: inline suppression comments
+    test_inline_suppression.py # 24 tests: inline suppression comments
     test_fix_mode.py        #  11 tests: auto-fix engine (apply_fixes, unified_diff)
     test_init_wizard.py     #  15 tests: config wizard and presets (run_wizard, run_preset)
     test_per_dir_config.py  #  15 tests: per-directory config resolution
@@ -85,11 +85,14 @@ tests/
     test_config_loading.py  #  13 tests: rules.yml / config loading edge cases
     test_preprocessor.py    #  76 tests: comment/string stripping, token extraction
     test_update_config.py   #  27 tests: per-directory and config merge updates
+    test_constant_comparison.py # 27 tests: misc.constant_comparison
+    test_unsigned_suffix_signed_params.py # 15 tests: misc.unsigned_suffix signed-param exemption
+    test_pointer_prefix_fix.py # 20 tests: variable.pointer_prefix auto-fix
 Dockerfile/
     Dockerfile               # multi-platform Docker image
     .dockerignore
 .github/workflows/
-    cstylecheck_tests.yml      # runs the test suite on every commit (1183 tests)
+    cstylecheck_tests.yml      # runs the test suite on every commit (1279 tests)
     rules.yml    # runs linter + trend page on C source commits
     docker_publish.yml       # builds and pushes image to GHCR and Docker Hub
     wiki_publish.yml         # publishes GitHub Wiki from README + ASPICE docs
