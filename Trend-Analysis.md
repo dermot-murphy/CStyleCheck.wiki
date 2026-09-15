@@ -1,6 +1,6 @@
 # CStyleCheck — Trend Analysis
 
-*Auto-generated 2026-09-15 10:22 UTC. Updated after every PR merge to `main` or `develop`.*
+*Auto-generated 2026-09-15 12:48 UTC. Updated after every PR merge to `main` or `develop`.*
 
 ---
 
@@ -11,17 +11,17 @@
 | Total files | — | 177 |
 | Python files | — | 75 |
 | C/H example files | — | 10 |
-| Lines added | — | 348 |
-| Lines deleted | — | 8 |
-| New files | — | 3 |
+| Lines added | — | 753 |
+| Lines deleted | — | 5 |
+| New files | — | 5 |
 | Deleted files | — | 0 |
 | Errors (CStyleCheck) | — | 0 |
-| Warnings (CStyleCheck) | — | 0 |
+| Warnings (CStyleCheck) | — | 1 |
 | Info violations | — | 3 |
 | Comment ratio | — | 0.080 |
 | Whitespace ratio | — | 0.142 |
-| Test count | — | 1305 |
-| Rule count | — | 73 |
+| Test count | — | 1355 |
+| Rule count | — | 79 |
 | SLOC | — | 163 |
 | Physical lines | — | 270 |
 | Comment lines | — | 21 |
@@ -39,7 +39,13 @@
 | Doxygen coverage | — | 0.625 |
 | Static vars | — | 6 |
 | Max file length | — | 111 |
-| Defect density (v/KLOC) | — | 18.400 |
+| Defect density (v/KLOC) | — | 24.540 |
+| Assert count | — | 0 |
+| Assert density (/KLOC) | — | 0.000 |
+| Goto count | — | 0 |
+| Void pointer count | — | 1 |
+| C-style cast count | — | 7 |
+| Macro count | — | 9 |
 
 ---
 
@@ -86,9 +92,17 @@
 
 ![Function count, max length & static variables](https://raw.githubusercontent.com/dermot-murphy/CStyleCheck/gh-pages/metrics/charts/main_func_metrics.svg)
 
+### Safety indicators (goto, void ptr, casts, asserts)
+
+![Safety indicators (goto, void ptr, casts, asserts)](https://raw.githubusercontent.com/dermot-murphy/CStyleCheck/gh-pages/metrics/charts/main_safety_indicators.svg)
+
+### Macro count & assert density
+
+![Macro count & assert density](https://raw.githubusercontent.com/dermot-murphy/CStyleCheck/gh-pages/metrics/charts/main_macro_metrics.svg)
+
 ## Develop branch
 
-*Last updated: commit `2edf05d` on 2026-09-15*
+*Last updated: commit `e1a22aa` on 2026-09-15*
 
 ### Violation counts
 
@@ -129,6 +143,14 @@
 ### Function count, max length & static variables
 
 ![Function count, max length & static variables](https://raw.githubusercontent.com/dermot-murphy/CStyleCheck/gh-pages/metrics/charts/develop_func_metrics.svg)
+
+### Safety indicators (goto, void ptr, casts, asserts)
+
+![Safety indicators (goto, void ptr, casts, asserts)](https://raw.githubusercontent.com/dermot-murphy/CStyleCheck/gh-pages/metrics/charts/develop_safety_indicators.svg)
+
+### Macro count & assert density
+
+![Macro count & assert density](https://raw.githubusercontent.com/dermot-murphy/CStyleCheck/gh-pages/metrics/charts/develop_macro_metrics.svg)
 
 ---
 
