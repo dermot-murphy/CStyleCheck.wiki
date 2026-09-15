@@ -1,6 +1,6 @@
 # CStyleCheck — Trend Analysis
 
-*Auto-generated 2026-07-13 18:37 UTC. Updated after every PR merge to `main` or `develop`.*
+*Auto-generated 2026-09-15 08:19 UTC. Updated after every PR merge to `main` or `develop`.*
 
 ---
 
@@ -8,12 +8,12 @@
 
 | Metric | main | develop |
 | --- | --- | --- |
-| Total files | — | 156 |
-| Python files | — | 74 |
-| C/H example files | — | 4 |
-| Lines added | — | 1474 |
+| Total files | — | 177 |
+| Python files | — | 75 |
+| C/H example files | — | 10 |
+| Lines added | — | 3 |
 | Lines deleted | — | 0 |
-| New files | — | 10 |
+| New files | — | 1 |
 | Deleted files | — | 0 |
 | Errors (CStyleCheck) | — | 0 |
 | Warnings (CStyleCheck) | — | 0 |
@@ -22,6 +22,24 @@
 | Whitespace ratio | — | 0.142 |
 | Test count | — | 1279 |
 | Rule count | — | 71 |
+| SLOC | — | 163 |
+| Physical lines | — | 270 |
+| Comment lines | — | 21 |
+| Doxygen lines | — | 44 |
+| Comment density | — | 0.399 |
+| Blank ratio | — | 0.156 |
+| Function count | — | 8 |
+| Max func length | — | 36 |
+| Avg func length | — | 14.200 |
+| Funcs over 60 LOC | — | 0 |
+| Max params | — | 3 |
+| CC max | — | 9 |
+| CC avg | — | 3.380 |
+| Nesting depth max | — | 2 |
+| Doxygen coverage | — | 0.625 |
+| Static vars | — | 6 |
+| Max file length | — | 111 |
+| Defect density (v/KLOC) | — | 18.400 |
 
 ---
 
@@ -52,9 +70,25 @@
 
 ![Test & rule counts](https://raw.githubusercontent.com/dermot-murphy/CStyleCheck/gh-pages/metrics/charts/main_test_rule_counts.svg)
 
+### LOC breakdown (SLOC / comment / doxygen / blank)
+
+![LOC breakdown (SLOC / comment / doxygen / blank)](https://raw.githubusercontent.com/dermot-murphy/CStyleCheck/gh-pages/metrics/charts/main_loc_breakdown.svg)
+
+### Cyclomatic complexity & nesting depth
+
+![Cyclomatic complexity & nesting depth](https://raw.githubusercontent.com/dermot-murphy/CStyleCheck/gh-pages/metrics/charts/main_cyclomatic_complexity.svg)
+
+### Defect density & documentation coverage
+
+![Defect density & documentation coverage](https://raw.githubusercontent.com/dermot-murphy/CStyleCheck/gh-pages/metrics/charts/main_defect_density.svg)
+
+### Function count, max length & static variables
+
+![Function count, max length & static variables](https://raw.githubusercontent.com/dermot-murphy/CStyleCheck/gh-pages/metrics/charts/main_func_metrics.svg)
+
 ## Develop branch
 
-*Last updated: commit `49a430f` on 2026-07-13*
+*Last updated: commit `5d7c15d` on 2026-09-15*
 
 ### Violation counts
 
@@ -79,6 +113,22 @@
 ### Test & rule counts
 
 ![Test & rule counts](https://raw.githubusercontent.com/dermot-murphy/CStyleCheck/gh-pages/metrics/charts/develop_test_rule_counts.svg)
+
+### LOC breakdown (SLOC / comment / doxygen / blank)
+
+![LOC breakdown (SLOC / comment / doxygen / blank)](https://raw.githubusercontent.com/dermot-murphy/CStyleCheck/gh-pages/metrics/charts/develop_loc_breakdown.svg)
+
+### Cyclomatic complexity & nesting depth
+
+![Cyclomatic complexity & nesting depth](https://raw.githubusercontent.com/dermot-murphy/CStyleCheck/gh-pages/metrics/charts/develop_cyclomatic_complexity.svg)
+
+### Defect density & documentation coverage
+
+![Defect density & documentation coverage](https://raw.githubusercontent.com/dermot-murphy/CStyleCheck/gh-pages/metrics/charts/develop_defect_density.svg)
+
+### Function count, max length & static variables
+
+![Function count, max length & static variables](https://raw.githubusercontent.com/dermot-murphy/CStyleCheck/gh-pages/metrics/charts/develop_func_metrics.svg)
 
 ---
 
