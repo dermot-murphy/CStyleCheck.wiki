@@ -1,6 +1,6 @@
 # CStyleCheck — Trend Analysis
 
-*Auto-generated 2026-09-29 13:25 UTC. Updated after every PR merge to `main` or `develop`.*
+*Auto-generated 2026-09-29 13:40 UTC. Updated after every PR merge to `main` or `develop`.*
 
 ---
 
@@ -11,16 +11,16 @@
 | Total files | — | 181 |
 | Python files | — | 77 |
 | C/H example files | — | 10 |
-| Lines added | — | 261 |
-| Lines deleted | — | 155 |
-| New files | — | 0 |
+| Lines added | — | 494 |
+| Lines deleted | — | 247 |
+| New files | — | 4 |
 | Deleted files | — | 0 |
 | Errors (CStyleCheck) | — | 0 |
-| Warnings (CStyleCheck) | — | 1 |
+| Warnings (CStyleCheck) | — | 0 |
 | Info violations | — | 3 |
 | Comment ratio | — | 0.080 |
 | Whitespace ratio | — | 0.142 |
-| Test count | — | 1452 |
+| Test count | — | 1463 |
 | Rule count | — | 79 |
 | SLOC | — | 163 |
 | Physical lines | — | 270 |
@@ -39,7 +39,7 @@
 | Doxygen coverage | — | 0.625 |
 | Static vars | — | 6 |
 | Max file length | — | 111 |
-| Defect density (v/KLOC) | — | 24.540 |
+| Defect density (v/KLOC) | — | 18.400 |
 | Assert count | — | 0 |
 | Assert density (/KLOC) | — | 0.000 |
 | Goto count | — | 0 |
@@ -58,22 +58,22 @@
 | Global vars | — | 0 |
 | Avg fan-out | — | 0.750 |
 | Recursive functions | — | 0 |
-| Files with 0 violations | — | 0 |
+| Files with 0 violations | — | 1 |
 
 ### Violations by rule category
 
 | Category | main | develop |
 | --- | --- | --- |
 | `enum` | — | 1 |
-| `misc` | — | 3 |
+| `misc` | — | 2 |
 
 ### Top 5 violated rules
 
 | Rank | main | develop |
 | --- | --- | --- |
 | 1 | — | `misc.comment_ratio` (2) |
-| 2 | — | `misc.void_pointer` (1) |
-| 3 | — | `enum.type_case` (1) |
+| 2 | — | `enum.type_case` (1) |
+| 3 | — | — |
 | 4 | — | — |
 | 5 | — | — |
 
@@ -152,7 +152,7 @@
 
 ## Develop branch
 
-*Last updated: commit `eaa4b87` on 2026-09-29*
+*Last updated: commit `d247396` on 2026-09-29*
 
 ### Violation counts
 
