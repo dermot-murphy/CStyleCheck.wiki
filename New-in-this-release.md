@@ -122,6 +122,20 @@ all output; OS-native path separators used consistently throughout.
 
 ---
 
+### New in v1.6.1 (2026-10-06)
+
+Hotfix release. **Bug fix:** the startup banner is no longer written into a
+machine-readable `--log` file (#439). In v1.6.0 the banner was written to the `--log`
+file for every output format, so a `--output-format json` or `sarif` log file did not
+parse and the GitHub Action failed on every run with `could not read results JSON`. The
+banner now goes to the `--log` file only for `--output-format text`; for `json`, `sarif`
+and `html` the log file holds only the report document. It is still written to `stderr`
+for every format.
+
+No new rules; **73 rule IDs** total. 2 new tests (1281 total).
+
+---
+
 ### New in v1.1.0 (2026-05-28)
 
 #### CI quality gates
