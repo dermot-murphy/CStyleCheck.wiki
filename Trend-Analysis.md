@@ -1,6 +1,6 @@
 # CStyleCheck — Trend Analysis
 
-*Auto-generated 2026-11-19 18:20 UTC. Updated after every PR merge to `main` or `develop`.*
+*Auto-generated 2026-11-19 18:23 UTC. Updated after every PR merge to `main` or `develop`.*
 
 ---
 
@@ -8,19 +8,19 @@
 
 | Metric | main | develop |
 | --- | --- | --- |
-| Total files | — | 192 |
-| Python files | — | 82 |
+| Total files | — | 191 |
+| Python files | — | 81 |
 | C/H example files | — | 10 |
-| Lines added | — | 2 |
-| Lines deleted | — | 2 |
-| New files | — | 0 |
-| Deleted files | — | 0 |
+| Lines added | — | 410 |
+| Lines deleted | — | 319 |
+| New files | — | 2 |
+| Deleted files | — | 1 |
 | Errors (CStyleCheck) | — | 0 |
 | Warnings (CStyleCheck) | — | 0 |
 | Info violations | — | 3 |
 | Comment ratio | — | 0.080 |
 | Whitespace ratio | — | 0.142 |
-| Test count | — | 1569 |
+| Test count | — | 1574 |
 | Rule count | — | 79 |
 | SLOC | — | 163 |
 | Physical lines | — | 270 |
@@ -152,7 +152,7 @@
 
 ## Develop branch
 
-*Last updated: commit `4afb2ca` on 2026-11-19*
+*Last updated: commit `ea1fd85` on 2026-11-19*
 
 ### Violation counts
 
