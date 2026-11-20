@@ -3,6 +3,7 @@
 **User Guide**
 
 - [[Rules and Configuration Reference|Rules-and-Configuration]]
+- [[Trend analysis|Trend-analysis]]
 - [[Repository layout|Repository-layout]]
 - [[Quick start|Quick-start]]
 - [[Running the tests|Running-the-tests]]
@@ -15,7 +16,7 @@
 - [[Per-directory config|Per-directory-config]]
 - [[Baseline suppression|Baseline-suppression]]
 - [[New in this release|New-in-this-release]]
-- [[Rule IDs (73 total)|Rule-IDs]]
+- [[Rule IDs (83 total)|Rule-IDs]]
 - [[Dictionary files|Dictionary-files]]
 - [[pre-commit|Pre-commit]]
 - [[Docker|Docker]]
@@ -71,11 +72,14 @@
 - [[ASPICE Internal Audit 2026-06-05|ASPICE-Internal-Audit-2026-06-05]]
 - [[ASPICE Internal Audit 2026-06-18|ASPICE-Internal-Audit-2026-06-18]]
 - [[ASPICE Internal Audit 2026-06-28|ASPICE-Internal-Audit-2026-06-28]]
+- [[ASPICE Internal Audit 2026-09-29|ASPICE-Internal-Audit-2026-09-29]]
+- [[ASPICE Internal Audit 2026-09-29b|ASPICE-Internal-Audit-2026-09-29b]]
 
 *Other*
 - [[Analysis Report|ASPICE-Analysis-Report]]
 - [[Review Record v1.2|ASPICE-Review-Record-v1.2]]
 - [[Review Record v1.4|ASPICE-Review-Record-v1.4]]
+- [[Review Record v1.6|ASPICE-Review-Record-v1.6]]
 - [[Review Template|ASPICE-Review-Template]]
 - [[STD 001 Industry Standards Comparison|ASPICE-STD-001-Industry-Standards-Comparison]]
 - [[SVD Software Version Description|ASPICE-SVD-Software-Version-Description]]

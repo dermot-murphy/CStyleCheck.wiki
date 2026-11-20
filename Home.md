@@ -8,12 +8,12 @@ The purpose of this project is three-fold:
 - To create a useful tool which sits between a lint and static analyser for C code - especially embedded C code with ASPICE & MISRA
 - As an experiment to prompt Claude to generate all content - eg documents, webpages, issues, code, workflow - no manual correction of files
 - For a human to review all the work - either manually or with the help of an AI
-Contributions are very welcome.
 ![Logo](https://raw.githubusercontent.com/dermot-murphy/CStyleCheck/main/logo/cstylecheck.jpg)
 Embedded C Style Compliance Checker for GitHub Actions / pre-commit hooks.
-Implements **Barr-C:2018** and MISRA-C complementary rules across **73 rule IDs**.
+Implements **Barr-C:2018** and MISRA-C complementary rules across **83 rule IDs**.
+Contributions are very welcome.
 📖 **[[Rules and Configuration Reference|Rules-and-Configuration]]** — full
-documentation for all 73 rules with YAML configuration and annotated C examples.
+documentation for all 83 rules with YAML configuration and annotated C examples.
 Draft companion documents (pending rule population, not yet authoritative):
 [Embedded C Style Guide](embedded_c_style_guide.md) ·
 [Embedded C Coding Standard](embedded_c_coding_standard.md) ·
@@ -23,6 +23,7 @@ Draft companion documents (pending rule population, not yet authoritative):
 
 ## Contents
 
+- [[Trend analysis|Trend-analysis]]
 - [[Repository layout|Repository-layout]]
 - [[Quick start|Quick-start]]
 - [[Running the tests|Running-the-tests]]
@@ -35,7 +36,7 @@ Draft companion documents (pending rule population, not yet authoritative):
 - [[Per-directory config|Per-directory-config]]
 - [[Baseline suppression|Baseline-suppression]]
 - [[New in this release|New-in-this-release]]
-- [[Rule IDs (73 total)|Rule-IDs]]
+- [[Rule IDs (83 total)|Rule-IDs]]
 - [[Dictionary files|Dictionary-files]]
 - [[pre-commit|Pre-commit]]
 - [[Docker|Docker]]

@@ -7,7 +7,7 @@ root.
 
 ```yaml
 # .github/workflows/rules.yml
-- uses: dermot-murphy/CStyleCheck@v1
+- uses: dermot-murphy/CStyleCheck@v2.0.0
   with:
     config: src/rules.yml
 ```
@@ -25,7 +25,7 @@ jobs:
 
       - name: Run CStyleCheck
         id: cstylecheck
-        uses: dermot-murphy/CStyleCheck@v1
+        uses: dermot-murphy/CStyleCheck@v2.0.0
         with:
           config: src/rules.yml
           include: |

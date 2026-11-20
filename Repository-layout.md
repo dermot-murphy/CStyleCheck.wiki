@@ -3,7 +3,7 @@
 ```
 .pre-commit-hooks.yml   # pre-commit hook definition (id: cstylecheck)
 pyproject.toml           # pip / pipx / pre-commit packaging metadata
-Rules-and-Configuration.md  # wiki: all 73 rules with config and examples
+Rules-and-Configuration.md  # wiki: all 83 rules with config and examples
 src/
     cstylecheck.py          # thin CLI shim (backward-compatible entry point)
     cstylecheck/            # checker package (12 sub-modules)
@@ -13,7 +13,7 @@ src/
         models.py           # Violation, CheckResult, shared constants
         preprocessor.py     # comment/string stripping, token extraction
         utils.py            # case matching, module name helpers
-        checker.py          # main Checker class — all 73 rule implementations
+        checker.py          # main Checker class — all 83 rule implementations
         sign_checker.py     # cross-file sign-compatibility and declared_not_defined
         baseline.py         # baseline load/write
         output.py           # text / JSON / SARIF / HTML formatters, Tee, summary
@@ -44,7 +44,7 @@ tests/
     test_variables.py       #  43 tests: all variable.* rules
     test_functions.py       #  14 tests: function.*
     test_typedefs.py        #   8 tests: typedef.*
-    test_enums.py           #  11 tests: enum.*
+    test_enums.py           #  24 tests: enum.*
     test_structs.py         #  12 tests: struct.*
     test_include_guards.py  #   8 tests: include_guard.*
     test_misc.py            #  28 tests: line_length / indentation / magic / suffix
@@ -54,21 +54,26 @@ tests/
     test_copyright_header.py #  55 tests: misc.copyright_header
     test_eof_comment.py     #  33 tests: misc.eof_comment
     test_cli.py             #  43 tests: CLI flags end-to-end
-    test_improvements.py    #  67 tests: bugs + new features
+    test_cli_requirements.py # 21 tests: startup banner, --version, path separator, single read
+    test_exit_code_entry_points.py # 8 tests: config/usage errors exit 2 (both entry points)
+    test_improvements.py    #  80 tests: bugs + new features
     test_comment_ratio.py   #  24 tests: misc.comment_ratio
     test_whitespace_ratio.py #  27 tests: misc.whitespace_ratio
     test_declared_not_defined.py # 39 tests: misc.declared_not_defined
-    test_misra_rules.py     #  64 tests: MISRA C rule coverage
+    test_misra_rules.py     # 168 tests: MISRA C / Barr-C rule coverage
+    test_partial_struct.py  #  89 tests: misc.partial_struct_assignment / _initialiser
     test_parameter_prefix.py #  51 tests: variable.parameter.*
     test_print_summary.py   #  11 tests: --summary per-file breakdown
     test_exclusions.py      #  28 tests: per-file exclusions
     test_github_annotations.py #  8 tests: GitHub Actions annotations
     test_case_patterns.py   #   6 tests: case pattern helpers
+    test_case_style_config.py # 27 tests: case-style names, aliases and config validation
+    test_functions_case_removed.py # 16 tests: functions.case removed / deprecated
     test_thread_safe_globals.py # 4 tests: thread-safety of globals
-    test_workflow_config.py #  16 tests: CI workflow regression tests
+    test_workflow_config.py #  21 tests: CI workflow regression tests
     test_inline_suppression.py # 24 tests: inline suppression comments
     test_fix_mode.py        #  11 tests: auto-fix engine (apply_fixes, unified_diff)
-    test_init_wizard.py     #  15 tests: config wizard and presets (run_wizard, run_preset)
+    test_init_wizard.py     #  33 tests: config wizard and presets (run_wizard, run_preset)
     test_per_dir_config.py  #  15 tests: per-directory config resolution
     test_html_report.py     #  20 tests: HTML report output
     test_function_length.py #  11 tests: misc.function_length
@@ -85,17 +90,20 @@ tests/
     test_config_loading.py  #  13 tests: rules.yml / config loading edge cases
     test_preprocessor.py    #  76 tests: comment/string stripping, token extraction
     test_update_config.py   #  27 tests: per-directory and config merge updates
-    test_constant_comparison.py # 27 tests: misc.constant_comparison
+    test_constant_comparison.py # 37 tests: misc.constant_comparison
     test_unsigned_suffix_signed_params.py # 15 tests: misc.unsigned_suffix signed-param exemption
     test_pointer_prefix_fix.py # 20 tests: variable.pointer_prefix auto-fix
+    test_collect_metrics.py # 54 tests: trend-analysis C source metrics (scripts/)
 Dockerfile/
     Dockerfile               # multi-platform Docker image
     .dockerignore
 .github/workflows/
-    cstylecheck_tests.yml      # runs the test suite on every commit (1281 tests)
-    rules.yml    # runs linter + trend page on C source commits
+    cstylecheck_tests.yml      # runs the test suite on every commit (1671 tests)
+    cstylecheck_rules.yml    # runs linter + trend page on C source commits
     docker_publish.yml       # builds and pushes image to GHCR and Docker Hub
     wiki_publish.yml         # publishes GitHub Wiki from README + ASPICE docs
+    metrics.yml              # trend-analysis metrics, SVG charts and wiki page
+    aspice_consistency.yml   # ASPICE work-product consistency check on every PR
 requirements.txt             # pip dependencies
 ```
 
@@ -107,4 +115,4 @@ requirements.txt             # pip dependencies
 
 ---
 
-*[[Home]]* | *[[< Home|Home]]* | *[[Quick start >|Quick-start]]*
+*[[Home]]* | *[[< Trend analysis|Trend-analysis]]* | *[[Quick start >|Quick-start]]*

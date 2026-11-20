@@ -15,20 +15,21 @@
 | `--spell-words FILE` | Extra spell-check exempt words |
 | `--include GLOB` | Source glob to scan (repeatable) |
 | `--exclude GLOB` | Path/directory to exclude (repeatable) |
+| `--definitions GLOB` | Files read only for struct, typedef and `#define` definitions used by `misc.partial_struct_*` (e.g. vendor SDK headers); never checked, `--exclude` does not apply; ignored with a warning when neither rule is enabled (repeatable, #461) |
 | `--output-format FORMAT` | Output format: `text` (default), `json`, `sarif`, or `html` |
 | `--baseline-file FILE` | Suppress violations present in a saved baseline |
-| `--write-baseline FILE` | Write all current violations to FILE as a baseline, exit 0 |
+| `--write-baseline FILE` | Write all current violations to FILE as a baseline, exit 0 (missing folders in the path are created) |
 | `--github-actions` | Emit `::error`/`::warning` GitHub Actions annotations |
 | `--warnings-as-errors` | Promote all warnings and info to errors |
 | `--summary` | Print violation summary table (text mode only) |
-| `--log FILE` | Write output to file as well as stdout |
+| `--log FILE` | Write output to file as well as stdout (missing folders in the path are created) |
 | `--verbose` | Print the file being scanned — prevents apparent hangs on large filesets |
 | `--fix` | Auto-fix safe mechanical violations in-place |
 | `--dry-run` | With `--fix`: show a unified diff without writing to disk |
 | `--safe-only` | With `--fix`: apply only zero-risk fixes (currently all fixes qualify) |
 | `--init` | Launch the interactive config wizard; writes `.cstylecheck.yml` |
 | `--preset PRESET` | Write a pre-built config without the wizard (`barr-c`, `minimal`, or `misra`) |
-| `--init-output FILE` | Output path for `--init` / `--preset` (default: `.cstylecheck.yml`) |
+| `--init-output FILE` | Output path for `--init` / `--preset` (default: `.cstylecheck.yml`; missing folders in the path are created) |
 | `--overwrite` | Overwrite an existing config file when using `--init` or `--preset` |
 | `--per-dir-config` | Walk upward from each source file looking for `.cstylecheck.yml` overrides |
 | `--exit-zero` | Always exit 0 (useful for warning-only CI steps) |
