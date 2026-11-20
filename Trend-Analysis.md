@@ -1,6 +1,6 @@
 # CStyleCheck — Trend Analysis
 
-*Auto-generated 2026-11-20 04:17 UTC. Updated after every PR merge to `main` or `develop`.*
+*Auto-generated 2026-11-20 10:14 UTC. Updated after every PR merge to `main` or `develop`.*
 
 ---
 
@@ -8,71 +8,71 @@
 
 | Metric | main | develop |
 | --- | --- | --- |
-| Total files | — | 192 |
-| Python files | — | 82 |
-| C/H example files | — | 10 |
-| Lines added | — | 1927 |
-| Lines deleted | — | 350 |
-| New files | — | 2 |
-| Deleted files | — | 0 |
-| Errors (CStyleCheck) | — | 0 |
-| Warnings (CStyleCheck) | — | 0 |
-| Info violations | — | 3 |
-| Comment ratio | — | 0.080 |
-| Whitespace ratio | — | 0.142 |
-| Test count | — | 1671 |
-| Rule count | — | 81 |
-| SLOC | — | 163 |
-| Physical lines | — | 270 |
-| Comment lines | — | 21 |
-| Doxygen lines | — | 44 |
-| Comment density | — | 0.399 |
-| Blank ratio | — | 0.156 |
-| Function count | — | 8 |
-| Max func length | — | 37 |
-| Avg func length | — | 15.200 |
-| Funcs over 60 LOC | — | 0 |
-| Max params | — | 3 |
-| CC max | — | 9 |
-| CC avg | — | 3.380 |
-| Nesting depth max | — | 2 |
-| Doxygen coverage | — | 0.625 |
-| Static vars | — | 6 |
-| Max file length | — | 111 |
-| Defect density (v/KLOC) | — | 18.400 |
-| Assert count | — | 0 |
-| Assert density (/KLOC) | — | 0.000 |
-| Goto count | — | 0 |
-| Void pointer count | — | 1 |
-| C-style cast count | — | 7 |
-| Macro count | — | 9 |
-| .c files | — | 2 |
-| .h files | — | 2 |
-| Funcs over 5 params | — | 0 |
-| Funcs CC > 10 | — | 0 |
-| Funcs CC 1-5 | — | 6 |
-| Funcs CC 6-10 | — | 2 |
-| Funcs CC 11-15 | — | 0 |
-| Funcs CC 16+ | — | 0 |
-| Doxygen coverage % | — | 62.500 |
-| Global vars | — | 0 |
-| Avg fan-out | — | 0.750 |
-| Recursive functions | — | 0 |
-| Files with 0 violations | — | 1 |
+| Total files | 192 | 192 |
+| Python files | 82 | 82 |
+| C/H example files | 10 | 10 |
+| Lines added | 17038 | 1927 |
+| Lines deleted | 1073 | 350 |
+| New files | 52 | 2 |
+| Deleted files | 1 | 0 |
+| Errors (CStyleCheck) | 0 | 0 |
+| Warnings (CStyleCheck) | 0 | 0 |
+| Info violations | 3 | 3 |
+| Comment ratio | 0.080 | 0.080 |
+| Whitespace ratio | 0.142 | 0.142 |
+| Test count | 1671 | 1671 |
+| Rule count | 81 | 81 |
+| SLOC | 163 | 163 |
+| Physical lines | 270 | 270 |
+| Comment lines | 21 | 21 |
+| Doxygen lines | 44 | 44 |
+| Comment density | 0.399 | 0.399 |
+| Blank ratio | 0.156 | 0.156 |
+| Function count | 8 | 8 |
+| Max func length | 37 | 37 |
+| Avg func length | 15.200 | 15.200 |
+| Funcs over 60 LOC | 0 | 0 |
+| Max params | 3 | 3 |
+| CC max | 9 | 9 |
+| CC avg | 3.380 | 3.380 |
+| Nesting depth max | 2 | 2 |
+| Doxygen coverage | 0.625 | 0.625 |
+| Static vars | 6 | 6 |
+| Max file length | 111 | 111 |
+| Defect density (v/KLOC) | 18.400 | 18.400 |
+| Assert count | 0 | 0 |
+| Assert density (/KLOC) | 0.000 | 0.000 |
+| Goto count | 0 | 0 |
+| Void pointer count | 1 | 1 |
+| C-style cast count | 7 | 7 |
+| Macro count | 9 | 9 |
+| .c files | 2 | 2 |
+| .h files | 2 | 2 |
+| Funcs over 5 params | 0 | 0 |
+| Funcs CC > 10 | 0 | 0 |
+| Funcs CC 1-5 | 6 | 6 |
+| Funcs CC 6-10 | 2 | 2 |
+| Funcs CC 11-15 | 0 | 0 |
+| Funcs CC 16+ | 0 | 0 |
+| Doxygen coverage % | 62.500 | 62.500 |
+| Global vars | 0 | 0 |
+| Avg fan-out | 0.750 | 0.750 |
+| Recursive functions | 0 | 0 |
+| Files with 0 violations | 1 | 1 |
 
 ### Violations by rule category
 
 | Category | main | develop |
 | --- | --- | --- |
-| `enum` | — | 1 |
-| `misc` | — | 2 |
+| `enum` | 1 | 1 |
+| `misc` | 2 | 2 |
 
 ### Top 5 violated rules
 
 | Rank | main | develop |
 | --- | --- | --- |
-| 1 | — | `misc.comment_ratio` (2) |
-| 2 | — | `enum.type_case` (1) |
+| 1 | `misc.comment_ratio` (2) | `misc.comment_ratio` (2) |
+| 2 | `enum.type_case` (1) | `enum.type_case` (1) |
 | 3 | — | — |
 | 4 | — | — |
 | 5 | — | — |
@@ -81,6 +81,7 @@
 
 ## Main branch
 
+*Last updated: commit `cf484e4` on 2026-11-20*
 
 ### Violation counts
 
